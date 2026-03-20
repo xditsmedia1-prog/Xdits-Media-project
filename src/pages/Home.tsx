@@ -21,7 +21,7 @@ const adjectives = [
 const faqs = [
   {
     question: "What is your typical turnaround time?",
-    answer: "For short form content like Reels or Shorts, we typically deliver within 24 to 48 hours. Long form podcasts or high end commercials usually take 3 to 5 business days depending on complexity."
+    answer: "For short form content like Reels or Shorts, we typically deliver within 24 to 48 hours. For long form podcasts or high end commercials usually take 3 to 5 business days depending on complexity."
   },
   {
     question: "Do you offer custom packages for long term partners?",
@@ -156,6 +156,47 @@ export default function Home() {
                 <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Turnaround</div>
                 <div className="text-xs md:text-sm font-bold">Under 24 Hours</div>
               </div>
+            </div>
+          </motion.div>
+
+          {/* New Floating Cards */}
+          <motion.div
+            animate={{ y: [0, -20, 0], x: [0, 10, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+            className="absolute -top-10 -right-6 z-20 p-3 md:p-4 bg-secondary-bg/80 border border-white/10 rounded-xl md:rounded-2xl shadow-xl backdrop-blur-md hidden md:block"
+          >
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
+                <Target className="text-green-500" size={14} />
+              </div>
+              <div>
+                <div className="text-[8px] text-gray-400 font-bold uppercase tracking-wider">Retention</div>
+                <div className="text-xs font-bold text-green-500">+85% Avg</div>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            animate={{ y: [0, 25, 0], x: [0, -15, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+            className="absolute top-1/2 -right-12 z-0 p-2 bg-secondary-bg/40 border border-white/5 rounded-xl shadow-2xl backdrop-blur-sm hidden lg:block transform -translate-y-1/2"
+          >
+            <div className="w-32 h-20 rounded-lg overflow-hidden relative group">
+              <img src="https://picsum.photos/seed/vlog/200/120" alt="Thumbnail" className="w-full h-full object-cover opacity-80" referrerPolicy="no-referrer" />
+              <div className="absolute inset-0 bg-accent-purple/20 flex items-center justify-center">
+                <Play size={16} className="text-white opacity-60" />
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            animate={{ scale: [1, 1.1, 1], rotate: [0, 5, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -bottom-12 -right-4 z-10 p-4 bg-secondary-bg/90 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-md hidden sm:block"
+          >
+            <div className="flex flex-col items-center">
+              <div className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-1">Total Views</div>
+              <div className="text-xl font-black text-gradient-purple">550M+</div>
             </div>
           </motion.div>
 

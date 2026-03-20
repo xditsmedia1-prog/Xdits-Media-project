@@ -1,5 +1,24 @@
-import { motion } from 'motion/react';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useInView, animate } from 'motion/react';
 import { Sparkles, Zap, Target } from 'lucide-react';
+
+function Counter({ value, duration = 2, suffix = "", decimals = 0 }: { value: number, duration?: number, suffix?: string, decimals?: number }) {
+  const [displayValue, setDisplayValue] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (isInView) {
+      const controls = animate(0, value, {
+        duration,
+        onUpdate: (latest) => setDisplayValue(latest),
+      });
+      return () => controls.stop();
+    }
+  }, [isInView, value, duration]);
+
+  return <span ref={ref}>{displayValue.toFixed(decimals)}{suffix}</span>;
+}
 
 export default function About() {
   return (
@@ -66,16 +85,17 @@ export default function About() {
       {/* By The Numbers */}
       <section className="mb-32 py-16 bg-secondary-bg rounded-[40px] border border-white/5 px-8">
         <h2 className="text-4xl font-bold mb-16 text-center">By The Numbers</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
           {[
-            { label: 'Projects Completed', value: '500+' },
-            { label: 'Happy Clients', value: '100+' },
-            { label: 'Total Views', value: '50M+' },
-            { label: 'Avg Rating', value: '5⭐' },
+            { label: 'video created', value: 550, suffix: '+' },
+            { label: 'happy client', value: 120, suffix: '+' },
+            { label: 'TOTAL VIEWS', value: 260, suffix: 'M+' },
           ].map((stat, idx) => (
             <div key={idx}>
-              <div className="text-5xl font-black text-gradient-purple mb-2">{stat.value}</div>
-              <div className="text-gray-400 font-medium uppercase tracking-wider text-sm">{stat.label}</div>
+              <div className="text-5xl md:text-6xl font-black text-gradient-purple mb-2">
+                <Counter value={stat.value} suffix={stat.suffix} />
+              </div>
+              <div className="text-gray-400 font-bold uppercase tracking-widest text-sm md:text-base">{stat.label}</div>
             </div>
           ))}
         </div>

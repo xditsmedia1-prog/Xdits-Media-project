@@ -123,20 +123,20 @@ export default function BackgroundAnimation() {
 
       {/* Video Editing Elements: Floating Film Strips */}
       <div className="absolute inset-0 opacity-[0.05]">
-        {[...Array(isMobile ? 2 : 5)].map((_, i) => (
+        {[...Array(isMobile ? 1 : 3)].map((_, i) => (
           <motion.div
             key={i}
-            initial={{ x: -100, y: (i * (isMobile ? 40 : 20) + 10) + '%', rotate: -15 }}
+            initial={{ x: -100, y: (i * (isMobile ? 60 : 30) + 10) + '%', rotate: -15 }}
             animate={{ x: '110%' }}
             transition={{
-              duration: 25 + Math.random() * 15,
+              duration: 30 + Math.random() * 15,
               repeat: Infinity,
-              delay: i * 5,
+              delay: i * 8,
               ease: "linear"
             }}
             className="absolute h-16 border-y border-dashed border-white flex items-center space-x-4 px-4"
           >
-            {[...Array(12)].map((_, j) => (
+            {[...Array(isMobile ? 6 : 12)].map((_, j) => (
               <div key={j} className="w-10 h-10 border border-white/20 rounded-sm flex items-center justify-center">
                 <div className="w-6 h-4 bg-white/10 rounded-xs" />
               </div>
@@ -150,11 +150,9 @@ export default function BackgroundAnimation() {
         <div className="absolute inset-0 opacity-[0.03]">
           {[
             { Icon: Scissors, delay: 0 },
-            { Icon: Play, delay: 2 },
-            { Icon: Square, delay: 4 },
-            { Icon: Film, delay: 6 },
-            { Icon: Layers, delay: 8 },
-            { Icon: MousePointer2, delay: 10 },
+            { Icon: Play, delay: 4 },
+            { Icon: Film, delay: 8 },
+            { Icon: Layers, delay: 12 },
           ].map((item, i) => (
             <motion.div
               key={i}
@@ -168,7 +166,7 @@ export default function BackgroundAnimation() {
                 rotate: Math.random() * 360 + 360
               }}
               transition={{
-                duration: 30 + Math.random() * 20,
+                duration: 40 + Math.random() * 20,
                 repeat: Infinity,
                 delay: item.delay,
                 ease: "linear"
@@ -205,9 +203,6 @@ export default function BackgroundAnimation() {
           backgroundSize: isMobile ? '100px 100px' : '60px 60px'
         }}
       ></div>
-
-      {/* Noise Texture Overlay */}
-      <div className="absolute inset-0 opacity-[0.02] mix-blend-overlay pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
     </div>
   );
 }

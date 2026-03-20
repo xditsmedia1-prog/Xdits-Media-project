@@ -27,8 +27,18 @@
     <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1KU5aWJRwmnUSiq8G9qrksvjG22nlqEoE" />
     <title>Xdits Media | Elite Video Editing Studio</title>
   </head>
-  <body>
-    <div id="root"></div>
+  <body style="background-color: #0a0a0a; margin: 0; padding: 0;">
+    <div id="root">
+      <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #0a0a0a; color: white; font-family: sans-serif; z-index: 9999;">
+        <div style="width: 40px; height: 40px; border: 3px solid rgba(168, 85, 247, 0.2); border-top-color: #a855f7; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        <style>
+          @keyframes spin {
+            to { transform: rotate(360deg); }
+          }
+        </style>
+        <p style="margin-top: 20px; font-size: 14px; letter-spacing: 0.1em; opacity: 0.5; text-transform: uppercase;">Xdits Media</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
