@@ -1,9 +1,18 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Scissors, Play, Square, Film, Layers, MousePointer2 } from 'lucide-react';
 import { CONFIG } from '../config';
 
 export default function BackgroundAnimation() {
   const faviconUrl = "https://lh3.googleusercontent.com/d/1KU5aWJRwmnUSiq8G9qrksvjG22nlqEoE";
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
@@ -31,57 +40,61 @@ export default function BackgroundAnimation() {
         />
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.7, rotate: 15 }}
-        animate={{ 
-          opacity: [0.01, 0.03, 0.01],
-          scale: [0.7, 0.75, 0.7],
-          rotate: [15, 20, 15],
-          y: [0, 40, 0]
-        }}
-        transition={{
-          duration: 25,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 2
-        }}
-        className="absolute bottom-[10%] -right-[15%] w-[60%] aspect-square opacity-[0.01] grayscale brightness-200 blur-[4px]"
-      >
-        <img 
-          src={faviconUrl} 
-          alt="" 
-          className="w-full h-full object-contain"
-          referrerPolicy="no-referrer"
-        />
-      </motion.div>
+      {!isMobile && (
+        <>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.7, rotate: 15 }}
+            animate={{ 
+              opacity: [0.01, 0.03, 0.01],
+              scale: [0.7, 0.75, 0.7],
+              rotate: [15, 20, 15],
+              y: [0, 40, 0]
+            }}
+            transition={{
+              duration: 25,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 2
+            }}
+            className="absolute bottom-[10%] -right-[15%] w-[60%] aspect-square opacity-[0.01] grayscale brightness-200 blur-[4px]"
+          >
+            <img 
+              src={faviconUrl} 
+              alt="" 
+              className="w-full h-full object-contain"
+              referrerPolicy="no-referrer"
+            />
+          </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.5, rotate: 0 }}
-        animate={{ 
-          opacity: [0.01, 0.02, 0.01],
-          scale: [0.5, 0.55, 0.5],
-          rotate: [0, 5, 0],
-          y: [0, -10, 0]
-        }}
-        transition={{
-          duration: 30,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 5
-        }}
-        className="absolute top-[20%] left-[20%] w-[30%] aspect-square opacity-[0.01] grayscale brightness-200 blur-[8px]"
-      >
-        <img 
-          src={faviconUrl} 
-          alt="" 
-          className="w-full h-full object-contain"
-          referrerPolicy="no-referrer"
-        />
-      </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.5, rotate: 0 }}
+            animate={{ 
+              opacity: [0.01, 0.02, 0.01],
+              scale: [0.5, 0.55, 0.5],
+              rotate: [0, 5, 0],
+              y: [0, -10, 0]
+            }}
+            transition={{
+              duration: 30,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 5
+            }}
+            className="absolute top-[20%] left-[20%] w-[30%] aspect-square opacity-[0.01] grayscale brightness-200 blur-[8px]"
+          >
+            <img 
+              src={faviconUrl} 
+              alt="" 
+              className="w-full h-full object-contain"
+              referrerPolicy="no-referrer"
+            />
+          </motion.div>
+        </>
+      )}
 
       {/* Large Blurred Blobs */}
       <motion.div
-        animate={{
+        animate={isMobile ? { opacity: [0.05, 0.1, 0.05] } : {
           x: [0, 100, -50, 0],
           y: [0, -100, 50, 0],
           scale: [1, 1.2, 0.9, 1],
@@ -95,7 +108,7 @@ export default function BackgroundAnimation() {
       />
       
       <motion.div
-        animate={{
+        animate={isMobile ? { opacity: [0.05, 0.1, 0.05] } : {
           x: [0, -120, 80, 0],
           y: [0, 150, -100, 0],
           scale: [1, 0.8, 1.1, 1],
@@ -110,10 +123,10 @@ export default function BackgroundAnimation() {
 
       {/* Video Editing Elements: Floating Film Strips */}
       <div className="absolute inset-0 opacity-[0.05]">
-        {[...Array(5)].map((_, i) => (
+        {[...Array(isMobile ? 2 : 5)].map((_, i) => (
           <motion.div
             key={i}
-            initial={{ x: -100, y: (i * 20 + 10) + '%', rotate: -15 }}
+            initial={{ x: -100, y: (i * (isMobile ? 40 : 20) + 10) + '%', rotate: -15 }}
             animate={{ x: '110%' }}
             transition={{
               duration: 25 + Math.random() * 15,
@@ -133,42 +146,44 @@ export default function BackgroundAnimation() {
       </div>
 
       {/* Floating UI Icons */}
-      <div className="absolute inset-0 opacity-[0.03]">
-        {[
-          { Icon: Scissors, delay: 0 },
-          { Icon: Play, delay: 2 },
-          { Icon: Square, delay: 4 },
-          { Icon: Film, delay: 6 },
-          { Icon: Layers, delay: 8 },
-          { Icon: MousePointer2, delay: 10 },
-        ].map((item, i) => (
-          <motion.div
-            key={i}
-            initial={{ 
-              x: Math.random() * 100 + '%', 
-              y: '110%', 
-              rotate: Math.random() * 360 
-            }}
-            animate={{ 
-              y: '-10%',
-              rotate: Math.random() * 360 + 360
-            }}
-            transition={{
-              duration: 30 + Math.random() * 20,
-              repeat: Infinity,
-              delay: item.delay,
-              ease: "linear"
-            }}
-            className="absolute text-white"
-          >
-            <item.Icon size={40 + Math.random() * 40} />
-          </motion.div>
-        ))}
-      </div>
+      {!isMobile && (
+        <div className="absolute inset-0 opacity-[0.03]">
+          {[
+            { Icon: Scissors, delay: 0 },
+            { Icon: Play, delay: 2 },
+            { Icon: Square, delay: 4 },
+            { Icon: Film, delay: 6 },
+            { Icon: Layers, delay: 8 },
+            { Icon: MousePointer2, delay: 10 },
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ 
+                x: Math.random() * 100 + '%', 
+                y: '110%', 
+                rotate: Math.random() * 360 
+              }}
+              animate={{ 
+                y: '-10%',
+                rotate: Math.random() * 360 + 360
+              }}
+              transition={{
+                duration: 30 + Math.random() * 20,
+                repeat: Infinity,
+                delay: item.delay,
+                ease: "linear"
+              }}
+              className="absolute text-white"
+            >
+              <item.Icon size={40 + Math.random() * 40} />
+            </motion.div>
+          ))}
+        </div>
+      )}
 
       {/* Timeline Lines */}
       <div className="absolute bottom-0 left-0 w-full h-1/3 opacity-[0.03] flex flex-col justify-end space-y-4 pb-10">
-        {[...Array(4)].map((_, i) => (
+        {[...Array(isMobile ? 2 : 4)].map((_, i) => (
           <motion.div
             key={i}
             initial={{ scaleX: 0 }}
@@ -180,14 +195,14 @@ export default function BackgroundAnimation() {
       </div>
 
       {/* Scanline Effect */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.02] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] z-50 bg-[length:100%_2px,3px_100%]"></div>
+      <div className={`absolute inset-0 pointer-events-none opacity-[0.02] ${isMobile ? 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_2px]' : 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%]'} z-50`}></div>
 
       {/* Subtle Grid Overlay */}
       <div 
         className="absolute inset-0 opacity-[0.03]" 
         style={{ 
           backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
+          backgroundSize: isMobile ? '100px 100px' : '60px 60px'
         }}
       ></div>
 

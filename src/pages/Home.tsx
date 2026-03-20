@@ -65,10 +65,10 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold mb-6 md:mb-8 leading-[1.1] tracking-tight min-h-[3em] lg:min-h-[auto]"
+            className="text-3xl sm:text-4xl md:text-6xl lg:text-6xl xl:text-7xl font-extrabold mb-6 md:mb-8 leading-[1.1] tracking-tight min-h-[4em] sm:min-h-[3em] lg:min-h-[auto]"
           >
             Elevate Your <span className="text-gradient-purple">Narrative</span> with{" "}
-            <span className="block lg:inline-block relative">
+            <span className="block lg:inline relative">
               <Typewriter words={adjectives} className="text-gradient-blue" />
             </span>
           </motion.h1>
