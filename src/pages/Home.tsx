@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'motion/react';
+import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import { Zap, Target, Diamond, Film, Video, Camera, Play, ArrowRight, ChevronDown, Plus, Minus } from 'lucide-react';
 import CreatorCarousel from '../components/ClientCarousel';
 import Testimonials from '../components/Testimonials';
+import Typewriter from '../components/Typewriter';
 
 const adjectives = [
   "Cinematic Precision",
@@ -38,15 +39,7 @@ const faqs = [
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [adjIndex, setAdjIndex] = useState(0);
   const featuresRef = useRef(null);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setAdjIndex((prev) => (prev + 1) % adjectives.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
 
   const { scrollYProgress } = useScroll({
     target: featuresRef,
@@ -76,18 +69,7 @@ export default function Home() {
           >
             Elevate Your <span className="text-gradient-purple">Narrative</span> with{" "}
             <span className="block lg:inline-block relative">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={adjIndex}
-                  initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -20, filter: "blur(10px)" }}
-                  transition={{ duration: 0.5, ease: "circOut" }}
-                  className="text-gradient-blue inline-block"
-                >
-                  {adjectives[adjIndex]}
-                </motion.span>
-              </AnimatePresence>
+              <Typewriter words={adjectives} className="text-gradient-blue" />
             </span>
           </motion.h1>
           <motion.p
