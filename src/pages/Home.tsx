@@ -138,6 +138,7 @@ export default function Home() {
                 alt="Showreel Preview" 
                 className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay group-hover:scale-105 transition-transform duration-700"
                 referrerPolicy="no-referrer"
+                loading="lazy"
               />
             </div>
           </motion.div>
@@ -182,7 +183,7 @@ export default function Home() {
             className="absolute top-1/2 -right-12 z-0 p-2 bg-secondary-bg/40 border border-white/5 rounded-xl shadow-2xl backdrop-blur-sm hidden lg:block transform -translate-y-1/2"
           >
             <div className="w-32 h-20 rounded-lg overflow-hidden relative group">
-              <img src="https://picsum.photos/seed/vlog/200/120" alt="Thumbnail" className="w-full h-full object-cover opacity-80" referrerPolicy="no-referrer" />
+              <img src="https://picsum.photos/seed/vlog/200/120" alt="Thumbnail" className="w-full h-full object-cover opacity-80" referrerPolicy="no-referrer" loading="lazy" />
               <div className="absolute inset-0 bg-accent-purple/20 flex items-center justify-center">
                 <Play size={16} className="text-white opacity-60" />
               </div>

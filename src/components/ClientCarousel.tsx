@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const creators = [
   { name: 'Ranveer Allahbadia', icon: '🎙️', pfp: 'https://picsum.photos/seed/ranveer/100/100' },
@@ -18,9 +18,22 @@ const creators = [
 
 export default function CreatorCarousel() {
   const [isPaused, setIsPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-  const row1 = [...creators.slice(0, 6), ...creators.slice(0, 6), ...creators.slice(0, 6)];
-  const row2 = [...creators.slice(6), ...creators.slice(6), ...creators.slice(6)];
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const row1 = isMobile 
+    ? [...creators.slice(0, 6), ...creators.slice(0, 6)] 
+    : [...creators.slice(0, 6), ...creators.slice(0, 6), ...creators.slice(0, 6)];
+  
+  const row2 = isMobile
+    ? [...creators.slice(6), ...creators.slice(6)]
+    : [...creators.slice(6), ...creators.slice(6), ...creators.slice(6)];
 
   return (
     <div className="py-24 bg-secondary-bg/30 overflow-hidden border-y border-white/5 relative">
@@ -79,6 +92,7 @@ export default function CreatorCarousel() {
                       alt={creator.name} 
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                       referrerPolicy="no-referrer"
+                      loading="lazy"
                     />
                   </div>
                   <div className="absolute -bottom-2 -right-2 bg-accent-purple rounded-full p-2 border border-white/10 shadow-lg scale-0 group-hover:scale-100 transition-transform duration-300">
@@ -118,6 +132,7 @@ export default function CreatorCarousel() {
                       alt={creator.name} 
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                       referrerPolicy="no-referrer"
+                      loading="lazy"
                     />
                   </div>
                   <div className="absolute -bottom-2 -right-2 bg-accent-blue rounded-full p-2 border border-white/10 shadow-lg scale-0 group-hover:scale-100 transition-transform duration-300">

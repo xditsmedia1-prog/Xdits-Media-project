@@ -17,28 +17,30 @@ export default function BackgroundAnimation() {
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
       {/* Large Favicon Background Elements */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
-        animate={{ 
-          opacity: [0.02, 0.04, 0.02],
-          scale: [0.8, 0.85, 0.8],
-          rotate: [-10, -5, -10],
-          y: [0, -30, 0]
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute top-[5%] -left-[10%] w-[50%] aspect-square opacity-[0.02] grayscale brightness-200 blur-[2px]"
-      >
-        <img 
-          src={faviconUrl} 
-          alt="" 
-          className="w-full h-full object-contain"
-          referrerPolicy="no-referrer"
-        />
-      </motion.div>
+      {!isMobile && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
+          animate={{ 
+            opacity: [0.02, 0.04, 0.02],
+            scale: [0.8, 0.85, 0.8],
+            rotate: [-10, -5, -10],
+            y: [0, -30, 0]
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute top-[5%] -left-[10%] w-[50%] aspect-square opacity-[0.02] grayscale brightness-200 blur-[2px]"
+        >
+          <img 
+            src={faviconUrl} 
+            alt="" 
+            className="w-full h-full object-contain"
+            referrerPolicy="no-referrer"
+          />
+        </motion.div>
+      )}
 
       {!isMobile && (
         <>
