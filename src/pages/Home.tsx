@@ -362,11 +362,11 @@ export default function Home() {
           <motion.div 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="relative z-10 inline-block"
+            className="relative z-10 inline-block w-full sm:w-auto"
           >
             <Link
               to="/contact"
-              className="px-12 py-6 bg-white text-black rounded-2xl font-black text-xl hover:bg-accent-purple hover:text-white transition-all duration-300 shadow-2xl"
+              className="inline-block w-full sm:w-auto px-8 md:px-12 py-5 md:py-6 bg-white text-black rounded-2xl font-black text-lg md:text-xl hover:bg-accent-purple hover:text-white transition-all duration-300 shadow-2xl whitespace-nowrap"
             >
               Book a Call Now
             </Link>
