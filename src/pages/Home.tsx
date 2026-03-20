@@ -1,0 +1,396 @@
+import { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'motion/react';
+import { Zap, Target, Diamond, Film, Video, Camera, Play, ArrowRight, ChevronDown, Plus, Minus } from 'lucide-react';
+import CreatorCarousel from '../components/ClientCarousel';
+import Testimonials from '../components/Testimonials';
+
+const adjectives = [
+  "Cinematic Precision",
+  "Viral Impact",
+  "Strategic Growth",
+  "Creative Excellence",
+  "Visual Storytelling",
+  "Dynamic Engagement",
+  "Global Reach",
+  "Bespoke Artistry",
+  "Unrivaled Quality"
+];
+
+const faqs = [
+  {
+    question: "What is your typical turnaround time?",
+    answer: "For short form content like Reels or Shorts, we typically deliver within 24 to 48 hours. Long form podcasts or high end commercials usually take 3 to 5 business days depending on complexity."
+  },
+  {
+    question: "Do you offer custom packages for long term partners?",
+    answer: "Absolutely! Most of our clients are on monthly retainers. We offer discounted rates for creators and brands looking for consistent, high quality post production."
+  },
+  {
+    question: "What software do you use for editing?",
+    answer: "We primarily use Adobe Premiere Pro, After Effects for motion graphics, and DaVinci Resolve for professional color grading to ensure the highest industry standards."
+  },
+  {
+    question: "Can you help with content strategy as well?",
+    answer: "Yes, we don't just edit. We analyze your audience data to suggest hooks, pacing, and visual styles that are proven to increase retention and virality."
+  }
+];
+
+export default function Home() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [adjIndex, setAdjIndex] = useState(0);
+  const featuresRef = useRef(null);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAdjIndex((prev) => (prev + 1) % adjectives.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: featuresRef,
+    offset: ["start end", "end start"]
+  });
+
+  const lineHeight = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const springLineHeight = useSpring(lineHeight, { stiffness: 100, damping: 30 });
+
+  return (
+    <div className="pt-16 md:pt-20 overflow-x-hidden relative">
+      {/* Hero Section */}
+      <section className="min-h-[calc(100vh-80px)] flex flex-col lg:flex-row items-center justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8 md:py-12 lg:py-0 gap-8 md:gap-12">
+        <div className="flex-1 text-center lg:text-left">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-block px-3 py-1 mb-4 md:mb-6 rounded-full bg-accent-purple/10 border border-accent-purple/20 text-accent-purple text-[10px] md:text-sm font-semibold tracking-wide uppercase"
+          >
+            Elite Post Production Studio
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold mb-6 md:mb-8 leading-[1.1] tracking-tight min-h-[3em] lg:min-h-[auto]"
+          >
+            Elevate Your <span className="text-gradient-purple">Narrative</span> with{" "}
+            <span className="block lg:inline-block relative">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={adjIndex}
+                  initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -20, filter: "blur(10px)" }}
+                  transition={{ duration: 0.5, ease: "circOut" }}
+                  className="text-gradient-blue inline-block"
+                >
+                  {adjectives[adjIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-base md:text-xl text-gray-400 mb-8 md:mb-12 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+          >
+            We don't just edit videos; we craft experiences. From high energy podcasts to viral short form content, our post production powers the world's biggest creators.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4 md:space-x-6"
+          >
+            <motion.div 
+              whileHover={{ scale: 1.05, y: -5 }} 
+              whileTap={{ scale: 0.95 }}
+              className="relative group w-full sm:w-auto"
+            >
+              <Link
+                to="/portfolio"
+                className="relative px-8 md:px-10 py-4 md:py-5 bg-accent-purple rounded-xl md:rounded-2xl font-bold text-base md:text-lg flex items-center justify-center space-x-2 overflow-hidden shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:shadow-[0_0_40px_rgba(168,85,247,0.6)] transition-shadow duration-500"
+              >
+                <span className="relative z-10">Explore Our Work</span>
+                <ArrowRight size={18} className="relative z-10 group-hover:translate-x-2 transition-transform duration-300" />
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
+                />
+              </Link>
+            </motion.div>
+            
+            <motion.div 
+              whileHover={{ scale: 1.05, y: -5 }} 
+              whileTap={{ scale: 0.95 }}
+              className="relative group w-full sm:w-auto"
+            >
+              <Link
+                to="/contact"
+                className="px-8 md:px-10 py-4 md:py-5 border border-white/10 bg-white/5 backdrop-blur-md rounded-xl md:rounded-2xl font-bold text-base md:text-lg hover:bg-white/10 hover:border-white/20 transition-all flex items-center justify-center space-x-2 group"
+              >
+                <span className="group-hover:text-accent-purple transition-colors">Book a Call</span>
+                <div className="w-2 h-2 bg-accent-purple rounded-full opacity-0 group-hover:opacity-100 group-hover:scale-150 transition-all" />
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+
+        <div className="flex-1 relative w-full max-w-2xl mt-8 lg:mt-0">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="relative z-10 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border border-white/10 bg-secondary-bg shadow-2xl group"
+          >
+            <div className="aspect-video bg-linear-to-br from-accent-purple/20 to-accent-blue/20 flex items-center justify-center cursor-pointer">
+              <motion.div 
+                whileHover={{ scale: 1.2, rotate: 90 }}
+                className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center text-black shadow-xl z-20"
+              >
+                <Play fill="currentColor" size={28} />
+              </motion.div>
+              <img 
+                src="https://picsum.photos/seed/editing/800/450" 
+                alt="Showreel Preview" 
+                className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay group-hover:scale-105 transition-transform duration-700"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+          </motion.div>
+          
+          {/* Floating elements */}
+          <motion.div
+            animate={{ y: [0, 15, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+            className="absolute -bottom-6 -left-6 z-20 p-4 md:p-6 bg-secondary-bg border border-white/10 rounded-xl md:rounded-2xl shadow-xl backdrop-blur-md hidden sm:block"
+          >
+            <div className="flex items-center space-x-4">
+              <div className="p-2 bg-accent-purple/20 rounded-lg">
+                <Zap className="text-accent-purple" size={18} />
+              </div>
+              <div>
+                <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Turnaround</div>
+                <div className="text-xs md:text-sm font-bold">Under 24 Hours</div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Background Glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-accent-purple/10 blur-[80px] md:blur-[120px] rounded-full -z-10"></div>
+        </div>
+      </section>
+
+      {/* Creator Carousel */}
+      <CreatorCarousel />
+
+      {/* Features Section */}
+      <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative overflow-hidden">
+        <div ref={featuresRef} className="absolute inset-0 pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-accent-purple/5 blur-[100px] md:blur-[150px] rounded-full -z-10"></div>
+        
+        {/* Connected Wavy Dotted Line Animation */}
+        <div className="absolute left-1/2 top-0 bottom-0 w-24 -translate-x-1/2 hidden lg:block pointer-events-none">
+          <svg width="100%" height="100%" viewBox="0 0 100 2000" preserveAspectRatio="none" className="overflow-visible">
+            <path
+              d="M 50 0 Q 70 100 50 200 Q 30 300 50 400 Q 70 500 50 600 Q 30 700 50 800 Q 70 900 50 1000 Q 30 1100 50 1200 Q 70 1300 50 1400 Q 30 1500 50 1600 Q 70 1700 50 1800 Q 30 1900 50 2000"
+              fill="none"
+              stroke="rgba(255,255,255,0.1)"
+              strokeWidth="2"
+              strokeDasharray="8 8"
+            />
+            <motion.path
+              d="M 50 0 Q 70 100 50 200 Q 30 300 50 400 Q 70 500 50 600 Q 30 700 50 800 Q 70 900 50 1000 Q 30 1100 50 1200 Q 70 1300 50 1400 Q 30 1500 50 1600 Q 70 1700 50 1800 Q 30 1900 50 2000"
+              fill="none"
+              stroke="white"
+              strokeWidth="3"
+              strokeDasharray="8 8"
+              style={{ pathLength: springLineHeight }}
+            />
+          </svg>
+          
+          {/* Animated Dot following the line */}
+          <motion.div
+            style={{ 
+              top: useTransform(springLineHeight, [0, 1], ["0%", "100%"]),
+              left: useTransform(springLineHeight, (val) => {
+                // Approximate the wavy path's X position
+                const phase = val * 2000;
+                return `${50 + Math.sin(phase / 100 * Math.PI) * 20}px`;
+              })
+            }}
+            className="absolute w-4 h-4 bg-white rounded-full shadow-[0_0_15px_#fff] z-20 -translate-x-1/2 -translate-y-1/2"
+          >
+            <div className="absolute inset-0 bg-accent-purple animate-ping rounded-full opacity-50" />
+          </motion.div>
+        </div>
+
+        <div className="text-center mb-16 md:mb-20">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-6xl font-black mb-6 tracking-tight"
+          >
+            Why Choose <span className="text-gradient-purple">Xdits Media</span>
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto"
+          >
+            Premium post production services engineered for maximum audience retention and growth.
+          </motion.p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 md:gap-10 relative z-10">
+          {[
+            {
+              icon: <Zap className="text-accent-purple" size={32} />,
+              title: 'Lightning Fast',
+              desc: 'Get your edits back in record time. We respect your content schedule with 24 to 48 hour turnarounds.',
+              color: 'from-accent-purple/20 to-transparent'
+            },
+            {
+              icon: <Target className="text-accent-blue" size={32} />,
+              title: 'Retention Focused',
+              desc: 'Every cut and sound effect is placed strategically to keep your viewers hooked from start to finish.',
+              color: 'from-accent-blue/20 to-transparent'
+            },
+            {
+              icon: <Diamond className="text-neon-purple" size={32} />,
+              title: 'Premium Quality',
+              desc: 'Cinematic color grading and high end motion graphics that set your content apart from the rest.',
+              color: 'from-neon-purple/20 to-transparent'
+            },
+          ].map((feature, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, scale: 0.8, y: 50 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: idx * 0.2 }}
+              whileHover={{ 
+                y: -20, 
+                scale: 1.05,
+                boxShadow: "0 20px 40px rgba(168,85,247,0.2)"
+              }}
+              className="relative p-8 md:p-10 bg-secondary-bg/50 backdrop-blur-xl rounded-[2rem] border border-white/5 hover:border-accent-purple/50 transition-all duration-500 group overflow-hidden cursor-default"
+            >
+              <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+              
+              <div className="relative z-10">
+                <div className="mb-6 md:mb-8 p-4 md:p-5 bg-white/5 rounded-2xl w-fit group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-xl group-hover:bg-accent-purple/20">
+                  {feature.icon}
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold mb-4 md:mb-5 group-hover:text-accent-purple transition-colors">{feature.title}</h3>
+                <p className="text-gray-400 text-base md:text-lg leading-relaxed group-hover:text-gray-200 transition-colors">{feature.desc}</p>
+                
+                <div className="mt-6 md:mt-8 w-0 h-1 bg-accent-purple group-hover:w-full transition-all duration-700 rounded-full opacity-50" />
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <Testimonials />
+
+      {/* FAQ Section */}
+      <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div className="text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="inline-block px-4 py-1.5 mb-6 rounded-full bg-accent-purple/10 border border-accent-purple/20 text-accent-purple text-xs font-bold uppercase tracking-widest"
+          >
+            Support Center
+          </motion.div>
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-6xl font-black mb-6 tracking-tight"
+          >
+            Common <span className="text-gradient-purple">Questions</span>
+          </motion.h2>
+          <p className="text-gray-400 text-lg">Everything you need to know about working with Xdits Media.</p>
+        </div>
+
+        <div className="grid md:grid-cols-1 gap-4">
+          {faqs.map((faq, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.1 }}
+              className={`group border border-white/5 rounded-3xl bg-secondary-bg/30 backdrop-blur-md overflow-hidden transition-all duration-500 ${openFaq === idx ? 'border-accent-purple/30 bg-secondary-bg/50 shadow-[0_0_30px_rgba(168,85,247,0.1)]' : 'hover:border-white/10'}`}
+            >
+              <button
+                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                className="w-full p-6 md:p-8 text-left flex items-center justify-between transition-all"
+              >
+                <span className={`text-lg md:text-xl font-bold transition-colors duration-300 ${openFaq === idx ? 'text-accent-purple' : 'text-white'}`}>
+                  {faq.question}
+                </span>
+                <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${openFaq === idx ? 'bg-accent-purple text-white rotate-180' : 'bg-white/5 text-gray-400'}`}>
+                  <ChevronDown size={20} />
+                </div>
+              </button>
+              <motion.div
+                initial={false}
+                animate={{ 
+                  height: openFaq === idx ? 'auto' : 0, 
+                  opacity: openFaq === idx ? 1 : 0,
+                }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="px-6 md:px-8 pb-8 text-gray-400 text-base md:text-lg leading-relaxed border-t border-white/5 pt-6">
+                  {faq.answer}
+                </div>
+              </motion.div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20">
+        <div className="relative p-12 md:p-20 bg-linear-to-br from-accent-purple/20 via-secondary-bg to-accent-blue/20 rounded-[3rem] border border-white/10 overflow-hidden text-center">
+          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none" />
+          
+          <motion.h2 
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-6xl font-black mb-8 relative z-10"
+          >
+            Ready to <span className="text-gradient-purple">Dominate</span> Your Niche?
+          </motion.h2>
+          <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto relative z-10">
+            Join the elite creators who are scaling their brand with our premium post production.
+          </p>
+          
+          <motion.div 
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative z-10 inline-block"
+          >
+            <Link
+              to="/contact"
+              className="px-12 py-6 bg-white text-black rounded-2xl font-black text-xl hover:bg-accent-purple hover:text-white transition-all duration-300 shadow-2xl"
+            >
+              Book a Call Now
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+    </div>
+  );
+}
