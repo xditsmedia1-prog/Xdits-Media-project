@@ -65,7 +65,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-6xl lg:text-6xl xl:text-7xl font-extrabold mb-6 md:mb-8 leading-[1.1] tracking-tight min-h-[4em] sm:min-h-[3em] lg:min-h-[auto]"
+            className="text-2xl sm:text-3xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold mb-6 md:mb-8 leading-[1.1] tracking-tight min-h-[4em] sm:min-h-[3em] lg:min-h-[auto]"
           >
             Elevate Your <span className="text-gradient-purple">Narrative</span> with{" "}
             <span className="block lg:inline relative">
@@ -209,23 +209,12 @@ export default function Home() {
         </div>
 
         <div className="text-center mb-16 md:mb-20">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-6xl font-black mb-6 tracking-tight"
-          >
+          <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">
             Why Choose <span className="text-gradient-purple">Xdits Media</span>
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
             Premium post production services engineered for maximum audience retention and growth.
-          </motion.p>
+          </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 md:gap-10 relative z-10">
@@ -249,18 +238,9 @@ export default function Home() {
               color: 'from-neon-purple/20 to-transparent'
             },
           ].map((feature, idx) => (
-            <motion.div
+            <div
               key={idx}
-              initial={{ opacity: 0, scale: 0.8, y: 50 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: idx * 0.2 }}
-              whileHover={{ 
-                y: -20, 
-                scale: 1.05,
-                boxShadow: "0 20px 40px rgba(168,85,247,0.2)"
-              }}
-              className="relative p-8 md:p-10 bg-secondary-bg/50 backdrop-blur-xl rounded-[2rem] border border-white/5 hover:border-accent-purple/50 transition-all duration-500 group overflow-hidden cursor-default"
+              className="relative p-8 md:p-10 bg-secondary-bg/50 backdrop-blur-xl rounded-[2rem] border border-white/5 hover:border-accent-purple/50 transition-all duration-500 group overflow-hidden cursor-default hover:-translate-y-5 hover:scale-105 hover:shadow-[0_20px_40px_rgba(168,85,247,0.2)]"
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
               
@@ -273,44 +253,28 @@ export default function Home() {
                 
                 <div className="mt-6 md:mt-8 w-0 h-1 bg-accent-purple group-hover:w-full transition-all duration-700 rounded-full opacity-50" />
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
-
-      {/* Testimonials Section */}
       <Testimonials />
 
       {/* FAQ Section */}
       <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-block px-4 py-1.5 mb-6 rounded-full bg-accent-purple/10 border border-accent-purple/20 text-accent-purple text-xs font-bold uppercase tracking-widest"
-          >
+          <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-accent-purple/10 border border-accent-purple/20 text-accent-purple text-xs font-bold uppercase tracking-widest">
             Support Center
-          </motion.div>
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-6xl font-black mb-6 tracking-tight"
-          >
+          </div>
+          <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">
             Common <span className="text-gradient-purple">Questions</span>
-          </motion.h2>
+          </h2>
           <p className="text-gray-400 text-lg">Everything you need to know about working with Xdits Media.</p>
         </div>
 
         <div className="grid md:grid-cols-1 gap-4">
           {faqs.map((faq, idx) => (
-            <motion.div
+            <div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
               className={`group border border-white/5 rounded-3xl bg-secondary-bg/30 backdrop-blur-md overflow-hidden transition-all duration-500 ${openFaq === idx ? 'border-accent-purple/30 bg-secondary-bg/50 shadow-[0_0_30px_rgba(168,85,247,0.1)]' : 'hover:border-white/10'}`}
             >
               <button
@@ -337,7 +301,7 @@ export default function Home() {
                   {faq.answer}
                 </div>
               </motion.div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
@@ -347,30 +311,21 @@ export default function Home() {
         <div className="relative p-12 md:p-20 bg-linear-to-br from-accent-purple/20 via-secondary-bg to-accent-blue/20 rounded-[3rem] border border-white/10 overflow-hidden text-center">
           <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none" />
           
-          <motion.h2 
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-6xl font-black mb-8 relative z-10"
-          >
+          <h2 className="text-4xl md:text-6xl font-black mb-8 relative z-10">
             Ready to <span className="text-gradient-purple">Dominate</span> Your Niche?
-          </motion.h2>
+          </h2>
           <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto relative z-10">
             Join the elite creators who are scaling their brand with our premium post production.
           </p>
           
-          <motion.div 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="relative z-10 inline-block w-full sm:w-auto"
-          >
+          <div className="relative z-10 inline-block w-full sm:w-auto">
             <Link
               to="/contact"
               className="inline-block w-full sm:w-auto px-8 md:px-12 py-5 md:py-6 bg-white text-black rounded-2xl font-black text-lg md:text-xl hover:bg-accent-purple hover:text-white transition-all duration-300 shadow-2xl whitespace-nowrap"
             >
               Book a Call Now
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>
