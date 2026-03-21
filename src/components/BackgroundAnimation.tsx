@@ -64,117 +64,86 @@ export default function BackgroundAnimation() {
         />
       </motion.div>
 
-      {/* Large Blurred Blobs */}
+      {/* Large Blurred Blobs - Reduced to 1 for performance */}
       <motion.div
         animate={isMobile ? { opacity: [0.05, 0.1, 0.05] } : {
-          x: [0, 100, -50, 0],
-          y: [0, -100, 50, 0],
-          scale: [1, 1.2, 0.9, 1],
+          x: [0, 50, -25, 0],
+          y: [0, -50, 25, 0],
+          scale: [1, 1.1, 0.95, 1],
         }}
         transition={{
-          duration: 20,
+          duration: 30,
           repeat: Infinity,
           ease: "linear",
         }}
-        className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-accent-purple/10 blur-[120px] rounded-full"
-      />
-      
-      <motion.div
-        animate={isMobile ? { opacity: [0.05, 0.1, 0.05] } : {
-          x: [0, -120, 80, 0],
-          y: [0, 150, -100, 0],
-          scale: [1, 0.8, 1.1, 1],
-        }}
-        transition={{
-          duration: 25,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        className="absolute top-[20%] -right-[10%] w-[50%] h-[50%] bg-accent-blue/10 blur-[120px] rounded-full"
+        className="absolute top-[10%] left-[10%] w-[40%] h-[40%] bg-accent-purple/10 blur-[120px] rounded-full"
       />
 
-      {/* Video Editing Elements: Floating Film Strips */}
-      <div className="absolute inset-0 opacity-[0.05]">
-        {[...Array(isMobile ? 1 : 3)].map((_, i) => (
-          <motion.div
-            key={i}
-            initial={{ x: -100, y: (i * (isMobile ? 60 : 30) + 10) + '%', rotate: -15 }}
-            animate={{ x: '110%' }}
-            transition={{
-              duration: 30 + Math.random() * 15,
-              repeat: Infinity,
-              delay: i * 8,
-              ease: "linear"
-            }}
-            className="absolute h-16 border-y border-dashed border-white flex items-center space-x-4 px-4"
-          >
-            {[...Array(isMobile ? 6 : 12)].map((_, j) => (
-              <div key={j} className="w-10 h-10 border border-white/20 rounded-sm flex items-center justify-center">
-                <div className="w-6 h-4 bg-white/10 rounded-xs" />
-              </div>
-            ))}
-          </motion.div>
-        ))}
+      {/* Video Editing Elements: Floating Film Strips - Simplified */}
+      <div className="absolute inset-0 opacity-[0.03]">
+        <motion.div
+          initial={{ x: -100, y: '30%', rotate: -5 }}
+          animate={{ x: '110%' }}
+          transition={{
+            duration: 40,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute h-12 border-y border-dashed border-white flex items-center space-x-4 px-4"
+        >
+          {[...Array(isMobile ? 4 : 8)].map((_, j) => (
+            <div key={j} className="w-8 h-8 border border-white/20 rounded-sm flex items-center justify-center">
+              <div className="w-4 h-2 bg-white/10 rounded-xs" />
+            </div>
+          ))}
+        </motion.div>
       </div>
 
-      {/* Floating UI Icons */}
-      <div className="absolute inset-0 opacity-[0.03]">
+      {/* Floating UI Icons - Reduced count */}
+      <div className="absolute inset-0 opacity-[0.02]">
         {[
           { Icon: Scissors, delay: 0 },
-          { Icon: Play, delay: 4 },
-          { Icon: Film, delay: 8 },
-          { Icon: Layers, delay: 12 },
+          { Icon: Play, delay: 10 },
         ].map((item, i) => (
           <motion.div
             key={i}
             initial={{ 
-              x: Math.random() * 100 + '%', 
+              x: (20 + i * 40) + '%', 
               y: '110%', 
-              rotate: Math.random() * 360 
+              rotate: 0 
             }}
             animate={{ 
               y: '-10%',
-              rotate: Math.random() * 360 + 360
+              rotate: 360
             }}
             transition={{
-              duration: isMobile ? 60 + Math.random() * 20 : 40 + Math.random() * 20,
+              duration: 50,
               repeat: Infinity,
               delay: item.delay,
               ease: "linear"
             }}
             className="absolute text-white"
           >
-            <item.Icon size={isMobile ? 30 + Math.random() * 20 : 40 + Math.random() * 40} />
+            <item.Icon size={30} />
           </motion.div>
         ))}
       </div>
 
-      {/* Timeline Lines */}
-      <div className="absolute bottom-0 left-0 w-full h-1/3 opacity-[0.03] flex flex-col justify-end space-y-4 pb-10">
-        {[...Array(isMobile ? 2 : 4)].map((_, i) => (
-          <motion.div
-            key={i}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 2, delay: i * 0.4 }}
-            className="h-[1px] bg-white w-full origin-left"
-          />
-        ))}
-      </div>
+      {/* Timeline Lines - Removed for performance */}
 
       {/* Scanline Effect */}
-      <div className={`absolute inset-0 pointer-events-none opacity-[0.02] ${isMobile ? 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_2px]' : 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%]'} z-50`}></div>
+      <div className={`absolute inset-0 pointer-events-none opacity-[0.015] ${isMobile ? 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px]' : 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%]'} z-50`}></div>
 
       {/* Moving Grid Overlay */}
       <motion.div 
         initial={{ y: 0 }}
         animate={{ y: isMobile ? -100 : -60 }}
         transition={{
-          duration: isMobile ? 40 : 30,
+          duration: isMobile ? 60 : 40,
           repeat: Infinity,
           ease: "linear"
         }}
-        className="absolute inset-0 opacity-[0.03]" 
+        className="absolute inset-0 opacity-[0.02]" 
         style={{ 
           backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
           backgroundSize: isMobile ? '100px 100px' : '60px 60px',
@@ -182,18 +151,18 @@ export default function BackgroundAnimation() {
         }}
       ></motion.div>
 
-      {/* Flowing Timecodes & Data */}
-      <div className="absolute inset-0 overflow-hidden opacity-[0.04]">
-        {[...Array(isMobile ? 2 : 4)].map((_, i) => (
+      {/* Flowing Timecodes & Data - Reduced */}
+      <div className="absolute inset-0 overflow-hidden opacity-[0.03]">
+        {[...Array(isMobile ? 1 : 2)].map((_, i) => (
           <motion.div
             key={`flow-${i}`}
-            initial={{ x: '-20%', y: (20 + i * 20) + '%' }}
+            initial={{ x: '-20%', y: (30 + i * 40) + '%' }}
             animate={{ x: '120%' }}
             transition={{
-              duration: 40 + i * 10,
+              duration: 50 + i * 15,
               repeat: Infinity,
               ease: "linear",
-              delay: i * 5
+              delay: i * 10
             }}
             className="absolute flex items-center space-x-8 whitespace-nowrap font-mono text-[10px] tracking-[0.2em] text-white/40"
           >
@@ -201,15 +170,6 @@ export default function BackgroundAnimation() {
             <div className="w-24 h-[1px] bg-white/20" />
             <span>REC ●</span>
             <span>4K 60FPS</span>
-            <div className="flex space-x-1 items-end h-3">
-              {[...Array(8)].map((_, j) => (
-                <div 
-                  key={j} 
-                  className="w-[2px] bg-white/30" 
-                  style={{ height: Math.random() * 100 + '%' }}
-                />
-              ))}
-            </div>
             <span>LOG_V3</span>
           </motion.div>
         ))}

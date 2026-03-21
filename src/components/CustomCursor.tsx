@@ -4,6 +4,7 @@ import { motion, useSpring, useMotionValue } from 'motion/react';
 export default function CustomCursor() {
   const [isHovering, setIsHovering] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
+  const [isMobile, setIsMobile] = useState(true); // Default to true to prevent hydration mismatch/initial load lag
   
   const mouseX = useSpring(0, { stiffness: 500, damping: 28 });
   const mouseY = useSpring(0, { stiffness: 500, damping: 28 });
@@ -15,6 +16,19 @@ export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile) return; // Don't bind events on mobile
+
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -51,7 +65,9 @@ export default function CustomCursor() {
       window.removeEventListener('mouseup', handleMouseUp);
       window.removeEventListener('mouseover', handleMouseOver);
     };
-  }, [mouseX, mouseY, trailX, trailY]);
+  }, [mouseX, mouseY, trailX, trailY, isMobile]);
+
+  if (isMobile) return null; // Don't render anything on mobile
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[9999] hidden md:block">

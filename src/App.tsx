@@ -55,7 +55,7 @@ function AnimatedRoutes() {
   
   return (
     <AnimatePresence mode="wait">
-      {React.cloneElement(element, { key: location.pathname })}
+      {element && React.cloneElement(element, { key: location.pathname })}
     </AnimatePresence>
   );
 }

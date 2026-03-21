@@ -78,9 +78,26 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/5 pt-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} Xdits Media. All rights reserved.
-          </p>
+          <div className="flex flex-col space-y-2">
+            <p className="text-sm text-gray-500">
+              &copy; {new Date().getFullYear()} Xdits Media. All rights reserved.
+            </p>
+            <button 
+              onClick={() => {
+                if ('serviceWorker' in navigator) {
+                  navigator.serviceWorker.getRegistrations().then((registrations) => {
+                    for (const registration of registrations) {
+                      registration.unregister();
+                    }
+                  });
+                }
+                window.location.reload();
+              }}
+              className="text-[10px] uppercase tracking-widest text-gray-600 hover:text-accent-purple transition-colors text-left"
+            >
+              Refresh App / Clear Cache
+            </button>
+          </div>
           <div className="flex space-x-8 text-sm text-gray-500">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
