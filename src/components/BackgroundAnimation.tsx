@@ -17,82 +17,52 @@ export default function BackgroundAnimation() {
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
       {/* Large Favicon Background Elements */}
-      {!isMobile && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
-          animate={{ 
-            opacity: [0.02, 0.04, 0.02],
-            scale: [0.8, 0.85, 0.8],
-            rotate: [-10, -5, -10],
-            y: [0, -30, 0]
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute top-[5%] -left-[10%] w-[50%] aspect-square opacity-[0.02] grayscale brightness-200 blur-[2px]"
-        >
-          <img 
-            src={faviconUrl} 
-            alt="" 
-            className="w-full h-full object-contain"
-            referrerPolicy="no-referrer"
-          />
-        </motion.div>
-      )}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
+        animate={{ 
+          opacity: isMobile ? [0.01, 0.02, 0.01] : [0.02, 0.04, 0.02],
+          scale: [0.8, 0.85, 0.8],
+          rotate: [-10, -5, -10],
+          y: [0, -30, 0]
+        }}
+        transition={{
+          duration: isMobile ? 30 : 20,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute top-[5%] -left-[10%] w-[70%] md:w-[50%] aspect-square opacity-[0.02] grayscale brightness-200 blur-[2px]"
+      >
+        <img 
+          src={faviconUrl} 
+          alt="" 
+          className="w-full h-full object-contain"
+          referrerPolicy="no-referrer"
+        />
+      </motion.div>
 
-      {!isMobile && (
-        <>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.7, rotate: 15 }}
-            animate={{ 
-              opacity: [0.01, 0.03, 0.01],
-              scale: [0.7, 0.75, 0.7],
-              rotate: [15, 20, 15],
-              y: [0, 40, 0]
-            }}
-            transition={{
-              duration: 25,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 2
-            }}
-            className="absolute bottom-[10%] -right-[15%] w-[60%] aspect-square opacity-[0.01] grayscale brightness-200 blur-[4px]"
-          >
-            <img 
-              src={faviconUrl} 
-              alt="" 
-              className="w-full h-full object-contain"
-              referrerPolicy="no-referrer"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5, rotate: 0 }}
-            animate={{ 
-              opacity: [0.01, 0.02, 0.01],
-              scale: [0.5, 0.55, 0.5],
-              rotate: [0, 5, 0],
-              y: [0, -10, 0]
-            }}
-            transition={{
-              duration: 30,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 5
-            }}
-            className="absolute top-[20%] left-[20%] w-[30%] aspect-square opacity-[0.01] grayscale brightness-200 blur-[8px]"
-          >
-            <img 
-              src={faviconUrl} 
-              alt="" 
-              className="w-full h-full object-contain"
-              referrerPolicy="no-referrer"
-            />
-          </motion.div>
-        </>
-      )}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.7, rotate: 15 }}
+        animate={{ 
+          opacity: isMobile ? [0.005, 0.015, 0.005] : [0.01, 0.03, 0.01],
+          scale: [0.7, 0.75, 0.7],
+          rotate: [15, 20, 15],
+          y: [0, 40, 0]
+        }}
+        transition={{
+          duration: isMobile ? 35 : 25,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 2
+        }}
+        className="absolute bottom-[10%] -right-[15%] w-[80%] md:w-[60%] aspect-square opacity-[0.01] grayscale brightness-200 blur-[4px]"
+      >
+        <img 
+          src={faviconUrl} 
+          alt="" 
+          className="w-full h-full object-contain"
+          referrerPolicy="no-referrer"
+        />
+      </motion.div>
 
       {/* Large Blurred Blobs */}
       <motion.div
@@ -148,38 +118,36 @@ export default function BackgroundAnimation() {
       </div>
 
       {/* Floating UI Icons */}
-      {!isMobile && (
-        <div className="absolute inset-0 opacity-[0.03]">
-          {[
-            { Icon: Scissors, delay: 0 },
-            { Icon: Play, delay: 4 },
-            { Icon: Film, delay: 8 },
-            { Icon: Layers, delay: 12 },
-          ].map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ 
-                x: Math.random() * 100 + '%', 
-                y: '110%', 
-                rotate: Math.random() * 360 
-              }}
-              animate={{ 
-                y: '-10%',
-                rotate: Math.random() * 360 + 360
-              }}
-              transition={{
-                duration: 40 + Math.random() * 20,
-                repeat: Infinity,
-                delay: item.delay,
-                ease: "linear"
-              }}
-              className="absolute text-white"
-            >
-              <item.Icon size={40 + Math.random() * 40} />
-            </motion.div>
-          ))}
-        </div>
-      )}
+      <div className="absolute inset-0 opacity-[0.03]">
+        {[
+          { Icon: Scissors, delay: 0 },
+          { Icon: Play, delay: 4 },
+          { Icon: Film, delay: 8 },
+          { Icon: Layers, delay: 12 },
+        ].map((item, i) => (
+          <motion.div
+            key={i}
+            initial={{ 
+              x: Math.random() * 100 + '%', 
+              y: '110%', 
+              rotate: Math.random() * 360 
+            }}
+            animate={{ 
+              y: '-10%',
+              rotate: Math.random() * 360 + 360
+            }}
+            transition={{
+              duration: isMobile ? 60 + Math.random() * 20 : 40 + Math.random() * 20,
+              repeat: Infinity,
+              delay: item.delay,
+              ease: "linear"
+            }}
+            className="absolute text-white"
+          >
+            <item.Icon size={isMobile ? 30 + Math.random() * 20 : 40 + Math.random() * 40} />
+          </motion.div>
+        ))}
+      </div>
 
       {/* Timeline Lines */}
       <div className="absolute bottom-0 left-0 w-full h-1/3 opacity-[0.03] flex flex-col justify-end space-y-4 pb-10">
