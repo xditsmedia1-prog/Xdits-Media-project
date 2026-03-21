@@ -2,6 +2,7 @@ import React, { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, useRoutes } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -76,6 +77,7 @@ export default function App() {
         </main>
         <Footer />
         <SpeedInsights />
+        <Analytics />
       </div>
     </Router>
   );
