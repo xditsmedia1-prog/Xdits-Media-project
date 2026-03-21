@@ -1,5 +1,6 @@
-import { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React, { useEffect, lazy, Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation, useRoutes } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -29,6 +30,36 @@ const PageLoader = () => (
   </div>
 );
 
+const PageWrapper = ({ children }: { children: React.ReactNode }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -20 }}
+    transition={{ duration: 0.4, ease: "easeOut" }}
+  >
+    {children}
+  </motion.div>
+);
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  const element = useRoutes([
+    { path: "/", element: <PageWrapper><Home /></PageWrapper> },
+    { path: "/portfolio", element: <PageWrapper><Portfolio /></PageWrapper> },
+    { path: "/services", element: <PageWrapper><Services /></PageWrapper> },
+    { path: "/about", element: <PageWrapper><About /></PageWrapper> },
+    { path: "/contact", element: <PageWrapper><Contact /></PageWrapper> },
+  ]);
+
+  if (!element) return null;
+  
+  return (
+    <AnimatePresence mode="wait">
+      {React.cloneElement(element, { key: location.pathname })}
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   return (
     <Router>
@@ -40,13 +71,7 @@ export default function App() {
         <WhatsAppButton />
         <main className="flex-grow relative z-10">
           <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/portfolio" element={<Portfolio />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-            </Routes>
+            <AnimatedRoutes />
           </Suspense>
         </main>
         <Footer />

@@ -165,14 +165,55 @@ export default function BackgroundAnimation() {
       {/* Scanline Effect */}
       <div className={`absolute inset-0 pointer-events-none opacity-[0.02] ${isMobile ? 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_2px]' : 'bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%]'} z-50`}></div>
 
-      {/* Subtle Grid Overlay */}
-      <div 
+      {/* Moving Grid Overlay */}
+      <motion.div 
+        initial={{ y: 0 }}
+        animate={{ y: isMobile ? -100 : -60 }}
+        transition={{
+          duration: isMobile ? 40 : 30,
+          repeat: Infinity,
+          ease: "linear"
+        }}
         className="absolute inset-0 opacity-[0.03]" 
         style={{ 
           backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
-          backgroundSize: isMobile ? '100px 100px' : '60px 60px'
+          backgroundSize: isMobile ? '100px 100px' : '60px 60px',
+          height: '200%'
         }}
-      ></div>
+      ></motion.div>
+
+      {/* Flowing Timecodes & Data */}
+      <div className="absolute inset-0 overflow-hidden opacity-[0.04]">
+        {[...Array(isMobile ? 2 : 4)].map((_, i) => (
+          <motion.div
+            key={`flow-${i}`}
+            initial={{ x: '-20%', y: (20 + i * 20) + '%' }}
+            animate={{ x: '120%' }}
+            transition={{
+              duration: 40 + i * 10,
+              repeat: Infinity,
+              ease: "linear",
+              delay: i * 5
+            }}
+            className="absolute flex items-center space-x-8 whitespace-nowrap font-mono text-[10px] tracking-[0.2em] text-white/40"
+          >
+            <span>00:0{i}:45:12</span>
+            <div className="w-24 h-[1px] bg-white/20" />
+            <span>REC ●</span>
+            <span>4K 60FPS</span>
+            <div className="flex space-x-1 items-end h-3">
+              {[...Array(8)].map((_, j) => (
+                <div 
+                  key={j} 
+                  className="w-[2px] bg-white/30" 
+                  style={{ height: Math.random() * 100 + '%' }}
+                />
+              ))}
+            </div>
+            <span>LOG_V3</span>
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 }

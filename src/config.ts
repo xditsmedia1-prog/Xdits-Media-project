@@ -20,12 +20,11 @@ export const CONFIG = {
   // Add your YouTube Video IDs here (the part after v= in the URL)
   videos: {
     podcast: [
-      "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ",
-      "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ"
+      "ht_yF9qbgWE", "xn0XBHMSzwk", "cLeqYk3E_X4", "ENNB3-GpIZI",
+      "KrilKihvkE4", "Ah9IVIl99yo", "kXO8MsHGkKY", "5Og7jaeyW28"
     ],
     shorts: [
-      "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ",
-      "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ"
+      "0G5oeUQALs4", "NZ9y1NJ6aEk", "8ebBf9blTHE"
     ],
     motion: [
       "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ",
