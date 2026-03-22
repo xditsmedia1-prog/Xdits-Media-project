@@ -2,12 +2,12 @@ import React, { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, useRoutes } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import BackgroundAnimation from './components/BackgroundAnimation';
 import CustomCursor from './components/CustomCursor';
+import ErrorBoundary from './components/ErrorBoundary';
 
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
@@ -44,19 +44,18 @@ const PageWrapper = ({ children }: { children: React.ReactNode }) => (
 
 function AnimatedRoutes() {
   const location = useLocation();
-  const element = useRoutes([
-    { path: "/", element: <PageWrapper><Home /></PageWrapper> },
-    { path: "/portfolio", element: <PageWrapper><Portfolio /></PageWrapper> },
-    { path: "/services", element: <PageWrapper><Services /></PageWrapper> },
-    { path: "/about", element: <PageWrapper><About /></PageWrapper> },
-    { path: "/contact", element: <PageWrapper><Contact /></PageWrapper> },
-  ]);
-
-  if (!element) return null;
   
   return (
-    <AnimatePresence mode="wait">
-      {element && React.cloneElement(element, { key: location.pathname })}
+    <AnimatePresence mode="wait" initial={false}>
+      <div key={location.pathname}>
+        <Routes location={location}>
+          <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+          <Route path="/portfolio" element={<PageWrapper><Portfolio /></PageWrapper>} />
+          <Route path="/services" element={<PageWrapper><Services /></PageWrapper>} />
+          <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
+          <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
+        </Routes>
+      </div>
     </AnimatePresence>
   );
 }
@@ -71,13 +70,14 @@ export default function App() {
         <Navbar />
         <WhatsAppButton />
         <main className="flex-grow relative z-10">
-          <Suspense fallback={<PageLoader />}>
-            <AnimatedRoutes />
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense fallback={<PageLoader />}>
+              <AnimatedRoutes />
+            </Suspense>
+          </ErrorBoundary>
         </main>
         <Footer />
         <SpeedInsights />
-        <Analytics />
       </div>
     </Router>
   );
