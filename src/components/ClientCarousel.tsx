@@ -2,18 +2,18 @@ import { motion } from 'motion/react';
 import { useState, useEffect } from 'react';
 
 const creators = [
-  { name: 'Ranveer Allahbadia', icon: '🎙️', pfp: 'https://picsum.photos/seed/ranveer/100/100' },
-  { name: 'Technical Guruji', icon: '📱', pfp: 'https://picsum.photos/seed/guruji/100/100' },
-  { name: 'Flying Beast', icon: '✈️', pfp: 'https://picsum.photos/seed/flying/100/100' },
-  { name: 'CarryMinati', icon: '🎮', pfp: 'https://picsum.photos/seed/carry/100/100' },
-  { name: 'Bhuvan Bam', icon: '🎭', pfp: 'https://picsum.photos/seed/bb/100/100' },
-  { name: 'Ankur Warikoo', icon: '📈', pfp: 'https://picsum.photos/seed/warikoo/100/100' },
-  { name: 'Sandeep Maheshwari', icon: '💡', pfp: 'https://picsum.photos/seed/sandeep/100/100' },
-  { name: 'Dhruv Rathee', icon: '🌍', pfp: 'https://picsum.photos/seed/dhruv/100/100' },
-  { name: 'MostlySane', icon: '💁‍♀️', pfp: 'https://picsum.photos/seed/prajakta/100/100' },
-  { name: 'Ashish Chanchlani', icon: '🎬', pfp: 'https://picsum.photos/seed/ashish/100/100' },
-  { name: 'Mumbiker Nikhil', icon: '🏍️', pfp: 'https://picsum.photos/seed/nikhil/100/100' },
-  { name: 'Naman Mathur', icon: '🔥', pfp: 'https://picsum.photos/seed/mortal/100/100' },
+  { name: 'Pilot Podcast', icon: '🎙️', logo: 'https://ui-avatars.com/api/?name=Pilot+Podcast&background=a855f7&color=fff' },
+  { name: 'Healthyy Podcast', icon: '🍎', logo: 'https://ui-avatars.com/api/?name=Healthyy+Podcast&background=3b82f6&color=fff' },
+  { name: 'Pawan Sinha Guruji', icon: '🧘', logo: 'https://ui-avatars.com/api/?name=Pawan+Sinha+Guruji&background=a855f7&color=fff' },
+  { name: 'WedFM India', icon: '📻', logo: 'https://ui-avatars.com/api/?name=WedFM+India&background=3b82f6&color=fff' },
+  { name: 'The Tech Talk', icon: '💻', logo: 'https://ui-avatars.com/api/?name=The+Tech+Talk&background=a855f7&color=fff' },
+  { name: 'Creative Canvas', icon: '🎨', logo: 'https://ui-avatars.com/api/?name=Creative+Canvas&background=3b82f6&color=fff' },
+  { name: 'Insight Daily', icon: '💡', logo: 'https://ui-avatars.com/api/?name=Insight+Daily&background=a855f7&color=fff' },
+  { name: 'Future Focus', icon: '🚀', logo: 'https://ui-avatars.com/api/?name=Future+Focus&background=3b82f6&color=fff' },
+  { name: 'Global Voices', icon: '🌍', logo: 'https://ui-avatars.com/api/?name=Global+Voices&background=a855f7&color=fff' },
+  { name: 'Business Beat', icon: '📈', logo: 'https://ui-avatars.com/api/?name=Business+Beat&background=3b82f6&color=fff' },
+  { name: 'Cinema Scope', icon: '🎬', logo: 'https://ui-avatars.com/api/?name=Cinema+Scope&background=a855f7&color=fff' },
+  { name: 'Urban Pulse', icon: '🏙️', logo: 'https://ui-avatars.com/api/?name=Urban+Pulse&background=3b82f6&color=fff' },
 ];
 
 export default function CreatorCarousel() {
@@ -47,7 +47,7 @@ export default function CreatorCarousel() {
           viewport={{ once: true }}
           className="text-4xl md:text-6xl font-black mb-6 tracking-tight"
         >
-          Trusted by <span className="text-gradient-purple">Elite</span> Creators
+          Trusted by <span className="text-gradient-purple">Elite</span> Brands
         </motion.h2>
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
@@ -56,7 +56,7 @@ export default function CreatorCarousel() {
           transition={{ delay: 0.1 }}
           className="text-gray-400 max-w-2xl mx-auto text-xl leading-relaxed"
         >
-          We power the post-production for the most influential voices in the digital landscape.
+          We power the post-production for the most influential brands in the digital landscape.
         </motion.p>
       </div>
       
@@ -86,11 +86,11 @@ export default function CreatorCarousel() {
                 className="flex flex-col items-center space-y-4 group cursor-pointer"
               >
                 <div className="relative">
-                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-accent-purple transition-all duration-500 shadow-2xl">
+                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-accent-purple transition-all duration-500 shadow-2xl bg-white">
                     <img 
-                      src={creator.pfp} 
+                      src={creator.logo} 
                       alt={creator.name} 
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                      className="w-full h-full object-contain p-4 grayscale group-hover:grayscale-0 transition-all duration-500"
                       referrerPolicy="no-referrer"
                       loading="lazy"
                     />
@@ -126,11 +126,11 @@ export default function CreatorCarousel() {
                 className="flex flex-col items-center space-y-4 group cursor-pointer"
               >
                 <div className="relative">
-                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-accent-blue transition-all duration-500 shadow-2xl">
+                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-accent-blue transition-all duration-500 shadow-2xl bg-white">
                     <img 
-                      src={creator.pfp} 
+                      src={creator.logo} 
                       alt={creator.name} 
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                      className="w-full h-full object-contain p-4 grayscale group-hover:grayscale-0 transition-all duration-500"
                       referrerPolicy="no-referrer"
                       loading="lazy"
                     />
