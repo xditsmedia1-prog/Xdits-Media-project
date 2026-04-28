@@ -10,6 +10,9 @@
   
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", sans-serif;
+
+  --animate-slow-spin: slow-spin 60s linear infinite;
+  --animate-slow-spin-reverse: slow-spin-reverse 60s linear infinite;
 }
 
 @layer base {
@@ -45,11 +48,32 @@
   .animate-marquee:hover {
     animation-play-state: paused;
   }
+  .animate-marquee-reverse {
+    animation: marquee-reverse 45s linear infinite;
+  }
+  .animate-marquee-reverse:hover {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slow-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
 }
 
 /* Custom scrollbar */

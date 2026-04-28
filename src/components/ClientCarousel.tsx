@@ -2,18 +2,18 @@ import { motion } from 'motion/react';
 import { useState, useEffect } from 'react';
 
 const creators = [
-  { name: 'Pilot Podcast', icon: '🎙️', logo: 'https://ui-avatars.com/api/?name=Pilot+Podcast&background=a855f7&color=fff' },
-  { name: 'Healthyy Podcast', icon: '🍎', logo: 'https://ui-avatars.com/api/?name=Healthyy+Podcast&background=3b82f6&color=fff' },
-  { name: 'Pawan Sinha Guruji', icon: '🧘', logo: 'https://ui-avatars.com/api/?name=Pawan+Sinha+Guruji&background=a855f7&color=fff' },
-  { name: 'WedFM India', icon: '📻', logo: 'https://ui-avatars.com/api/?name=WedFM+India&background=3b82f6&color=fff' },
+  { name: 'Pilot Podcast', icon: '🎙️', logo: 'https://unavatar.io/youtube/PilotPodcast?fallback=https://ui-avatars.com/api/?name=Pilot+Podcast&background=a855f7&color=fff' },
+  { name: 'Healthyy Podcast', icon: '🍎', logo: 'https://unavatar.io/youtube/HealthyPodcastOfficial?fallback=https://ui-avatars.com/api/?name=Healthyy+Podcast&background=3b82f6&color=fff' },
+  { name: 'Pawan Sinha Guruji', icon: '🧘', logo: 'https://unavatar.io/youtube/PawanSinhaGuruji?fallback=https://ui-avatars.com/api/?name=Pawan+Sinha+Guruji&background=a855f7&color=fff' },
+  { name: 'WedFM India', icon: '📻', logo: 'https://unavatar.io/youtube/WedFMIndia?fallback=https://ui-avatars.com/api/?name=WedFM+India&background=3b82f6&color=fff' },
   { name: 'The Tech Talk', icon: '💻', logo: 'https://ui-avatars.com/api/?name=The+Tech+Talk&background=a855f7&color=fff' },
   { name: 'Creative Canvas', icon: '🎨', logo: 'https://ui-avatars.com/api/?name=Creative+Canvas&background=3b82f6&color=fff' },
   { name: 'Insight Daily', icon: '💡', logo: 'https://ui-avatars.com/api/?name=Insight+Daily&background=a855f7&color=fff' },
-  { name: 'Future Focus', icon: '🚀', logo: 'https://ui-avatars.com/api/?name=Future+Focus&background=3b82f6&color=fff' },
-  { name: 'Global Voices', icon: '🌍', logo: 'https://ui-avatars.com/api/?name=Global+Voices&background=a855f7&color=fff' },
-  { name: 'Business Beat', icon: '📈', logo: 'https://ui-avatars.com/api/?name=Business+Beat&background=3b82f6&color=fff' },
-  { name: 'Cinema Scope', icon: '🎬', logo: 'https://ui-avatars.com/api/?name=Cinema+Scope&background=a855f7&color=fff' },
-  { name: 'Urban Pulse', icon: '🏙️', logo: 'https://ui-avatars.com/api/?name=Urban+Pulse&background=3b82f6&color=fff' },
+  { name: 'Future Focus', icon: '🚀', logo: 'https://ui-avatars.com/api/?name=Future+Focus&background=10b981&color=fff' },
+  { name: 'Global Voices', icon: '🌍', logo: 'https://ui-avatars.com/api/?name=Global+Voices&background=f59e0b&color=fff' },
+  { name: 'Business Beat', icon: '📈', logo: 'https://ui-avatars.com/api/?name=Business+Beat&background=ec4899&color=fff' },
+  { name: 'Cinema Scope', icon: '🎬', logo: 'https://ui-avatars.com/api/?name=Cinema+Scope&background=8b5cf6&color=fff' },
+  { name: 'Urban Pulse', icon: '🏙️', logo: 'https://ui-avatars.com/api/?name=Urban+Pulse&background=06b6d4&color=fff' },
 ];
 
 export default function CreatorCarousel() {
@@ -67,82 +67,66 @@ export default function CreatorCarousel() {
       >
         {/* Row 1: Right to Left */}
         <div className="relative flex">
-          <motion.div
-            animate={{ x: isPaused ? 0 : [0, -1800] }}
-            transition={{
-              x: {
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 40,
-                ease: "linear",
-              },
-            }}
-            className="flex space-x-16 whitespace-nowrap px-4"
-          >
+          <div className="flex space-x-16 whitespace-nowrap px-4 animate-marquee group-hover:[animation-play-state:paused]">
             {row1.map((creator, idx) => (
               <motion.div
                 key={idx}
                 whileHover={{ scale: 1.1, y: -10 }}
-                className="flex flex-col items-center space-y-4 group cursor-pointer"
+                className="flex flex-col items-center space-y-4 group/item cursor-pointer"
               >
                 <div className="relative">
-                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-accent-purple transition-all duration-500 shadow-2xl bg-white">
+                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover/item:border-accent-purple transition-all duration-500 shadow-2xl bg-white flex items-center justify-center relative">
                     <img 
                       src={creator.logo} 
                       alt={creator.name} 
-                      className="w-full h-full object-contain p-4 grayscale group-hover:grayscale-0 transition-all duration-500"
+                      className="absolute inset-0 w-full h-full object-contain p-4 grayscale group-hover/item:grayscale-0 transition-all duration-500"
                       referrerPolicy="no-referrer"
                       loading="lazy"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(creator.name)}&background=a855f7&color=fff`;
+                      }}
                     />
                   </div>
-                  <div className="absolute -bottom-2 -right-2 bg-accent-purple rounded-full p-2 border border-white/10 shadow-lg scale-0 group-hover:scale-100 transition-transform duration-300">
+                  <div className="absolute -bottom-2 -right-2 bg-accent-purple rounded-full p-2 border border-white/10 shadow-lg scale-0 group-hover/item:scale-100 transition-transform duration-300 z-10">
                     <span className="text-sm">{creator.icon}</span>
                   </div>
                 </div>
-                <span className="text-sm md:text-base font-bold text-gray-400 group-hover:text-white transition-colors tracking-wide uppercase">{creator.name}</span>
+                <span className="text-sm md:text-base font-bold text-gray-400 group-hover/item:text-white transition-colors tracking-wide uppercase">{creator.name}</span>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Row 2: Left to Right */}
         <div className="relative flex">
-          <motion.div
-            animate={{ x: isPaused ? 0 : [-1800, 0] }}
-            transition={{
-              x: {
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 45,
-                ease: "linear",
-              },
-            }}
-            className="flex space-x-16 whitespace-nowrap px-4"
-          >
+          <div className="flex space-x-16 whitespace-nowrap px-4 animate-marquee-reverse group-hover:[animation-play-state:paused]">
             {row2.map((creator, idx) => (
               <motion.div
                 key={idx}
                 whileHover={{ scale: 1.1, y: -10 }}
-                className="flex flex-col items-center space-y-4 group cursor-pointer"
+                className="flex flex-col items-center space-y-4 group/item cursor-pointer"
               >
                 <div className="relative">
-                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-accent-blue transition-all duration-500 shadow-2xl bg-white">
+                  <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover/item:border-accent-blue transition-all duration-500 shadow-2xl bg-white flex items-center justify-center relative">
                     <img 
                       src={creator.logo} 
                       alt={creator.name} 
-                      className="w-full h-full object-contain p-4 grayscale group-hover:grayscale-0 transition-all duration-500"
+                      className="absolute inset-0 w-full h-full object-contain p-4 grayscale group-hover/item:grayscale-0 transition-all duration-500"
                       referrerPolicy="no-referrer"
                       loading="lazy"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(creator.name)}&background=3b82f6&color=fff`;
+                      }}
                     />
                   </div>
-                  <div className="absolute -bottom-2 -right-2 bg-accent-blue rounded-full p-2 border border-white/10 shadow-lg scale-0 group-hover:scale-100 transition-transform duration-300">
+                  <div className="absolute -bottom-2 -right-2 bg-accent-blue rounded-full p-2 border border-white/10 shadow-lg scale-0 group-hover/item:scale-100 transition-transform duration-300 z-10">
                     <span className="text-sm">{creator.icon}</span>
                   </div>
                 </div>
-                <span className="text-sm md:text-base font-bold text-gray-400 group-hover:text-white transition-colors tracking-wide uppercase">{creator.name}</span>
+                <span className="text-sm md:text-base font-bold text-gray-400 group-hover/item:text-white transition-colors tracking-wide uppercase">{creator.name}</span>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </div>
