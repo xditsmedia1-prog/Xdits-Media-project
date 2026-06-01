@@ -24,19 +24,24 @@ export const CONFIG = {
       "KrilKihvkE4", "Ah9IVIl99yo", "kXO8MsHGkKY", "5Og7jaeyW28"
     ],
     shorts: [
-      "0G5oeUQALs4", "NZ9y1NJ6aEk", "8ebBf9blTHE"
+      { type: 'vimeo', id: '1197494848' },
+      { type: 'vimeo', id: '1197496112' },
+      { type: 'vimeo', id: '1197496335' },
+      { type: 'vimeo', id: '1197496643' },
+      { type: 'vimeo', id: '1197497266' },
+      { type: 'vimeo', id: '1197498932' },
+      { type: 'vimeo', id: '1197498963' }
     ],
     motion: [
-      "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ",
-      "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ"
+      { type: 'vimeo', id: '1197499100' },
+      { type: 'vimeo', id: '1197498775' },
+      { type: 'vimeo', id: '1197498671' }
     ],
     ads: [
+      { type: 'vimeo', id: '1197500103' },
+      { type: 'vimeo', id: '1197501204' },
       "Doywcj6XcP0", "fl_EiocLXWw", "xot0GWQipQ8", "aCpTijnpcik",
       "Cyahmutl3uI", "H-0WJfhqIYE", "08rKQNgrUFs", "uX2Q1eSIzd0"
-    ],
-    youtube: [
-      "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ",
-      "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ", "dQw4w9WgXcQ"
     ]
   }
 };

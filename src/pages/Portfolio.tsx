@@ -23,11 +23,22 @@ const categories = [
     title: 'Shorts & Reels',
     category: 'SHORTS & REELS',
     desc: 'Viral ready short form content optimized for maximum engagement.',
-    videos: CONFIG.videos.shorts.map((id, i) => ({
-      title: `Shorts/Reels #${i + 1}`,
-      desc: 'High retention short form content for TikTok, IG, and YouTube.',
-      url: `https://www.youtube.com/embed/${id}`,
-    })),
+    videos: CONFIG.videos.shorts.map((item, i) => {
+      const isObject = typeof item === 'object';
+      const id = isObject ? item.id : item;
+      const type = isObject ? item.type : 'youtube';
+      let url = `https://www.youtube.com/embed/${id}`;
+      if (type === 'instagram') {
+        url = `https://www.instagram.com/reel/${id}/embed/`;
+      } else if (type === 'vimeo') {
+        url = `https://player.vimeo.com/video/${id}`;
+      }
+      return {
+        title: `Shorts/Reels #${i + 1}`,
+        desc: 'High retention short form content for TikTok, IG, and YouTube.',
+        url,
+      };
+    }),
   },
   {
     id: 'motion',
@@ -35,11 +46,22 @@ const categories = [
     title: 'Brand Animations',
     category: 'MOTION GRAPHICS',
     desc: 'Stunning motion graphics and animated explainers for brands.',
-    videos: CONFIG.videos.motion.map((id, i) => ({
-      title: `Motion Graphic #${i + 1}`,
-      desc: 'Custom 2D/3D animations and logo reveals.',
-      url: `https://www.youtube.com/embed/${id}`,
-    })),
+    videos: CONFIG.videos.motion.map((item, i) => {
+      const isObject = typeof item === 'object';
+      const id = isObject ? item.id : item;
+      const type = isObject ? item.type : 'youtube';
+      let url = `https://www.youtube.com/embed/${id}`;
+      if (type === 'instagram') {
+        url = `https://www.instagram.com/reel/${id}/embed/`;
+      } else if (type === 'vimeo') {
+        url = `https://player.vimeo.com/video/${id}`;
+      }
+      return {
+        title: `Motion Graphic #${i + 1}`,
+        desc: 'Custom 2D/3D animations and logo reveals.',
+        url,
+      };
+    }),
   },
   {
     id: 'ads',
@@ -47,23 +69,20 @@ const categories = [
     title: 'Ad Campaign Videos',
     category: 'ADS CAMPAIGN',
     desc: 'Professional ad campaign videos designed to convert and drive sales.',
-    videos: CONFIG.videos.ads.map((id, i) => ({
-      title: `Ad Campaign #${i + 1}`,
-      desc: 'High converting video ads for Facebook, Google, and YouTube.',
-      url: `https://www.youtube.com/embed/${id}`,
-    })),
-  },
-  {
-    id: 'youtube',
-    icon: <Youtube size={32} />,
-    title: 'Channel Growth',
-    category: 'YOUTUBE CONTENT',
-    desc: 'YouTube optimized edits designed for retention and subscribers.',
-    videos: CONFIG.videos.youtube.map((id, i) => ({
-      title: `YouTube Video #${i + 1}`,
-      desc: 'Long form content editing focused on audience retention.',
-      url: `https://www.youtube.com/embed/${id}`,
-    })),
+    videos: CONFIG.videos.ads.map((item, i) => {
+      const isObject = typeof item === 'object';
+      const id = isObject ? item.id : item;
+      const type = isObject ? item.type : 'youtube';
+      let url = `https://www.youtube.com/embed/${id}`;
+      if (type === 'vimeo') {
+        url = `https://player.vimeo.com/video/${id}`;
+      }
+      return {
+        title: `Ad Campaign #${i + 1}`,
+        desc: 'High converting video ads for Facebook, Google, and YouTube.',
+        url,
+      };
+    }),
   },
 ];
 
