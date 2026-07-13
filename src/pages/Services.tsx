@@ -5,74 +5,74 @@ import { CheckCircle2, Mic, Smartphone, Sparkles, BarChart3, Youtube, Film } fro
 const services = [
   {
     icon: <Mic size={32} />,
-    title: 'Podcast Editing',
-    desc: 'Professional podcast editing with clear audio and smooth transitions.',
+    title: 'Podcast Management',
+    desc: 'End-to-end podcast production to establish your industry authority.',
     features: [
-      'Audio enhancement & noise removal',
-      'Intro/outro music integration',
-      'Chapter breaks & timestamps',
-      'Multi track editing',
-      'Fast turnaround',
+      'Strategic content planning',
+      'Audio & video production',
+      'Professional post-production',
+      'Multi-platform distribution',
+      'Guest outreach & management',
     ],
   },
   {
     icon: <Smartphone size={32} />,
-    title: 'Shorts & Reels',
-    desc: 'Viral ready short form content optimized for engagement.',
+    title: 'Short Form Growth',
+    desc: 'Viral short form strategies optimized for massive audience acquisition.',
     features: [
-      'Hook optimization',
-      'Trending audio integration',
-      'Text overlay & graphics',
-      'Platform specific formatting',
+      'Data-driven hook scripting',
       'High retention editing',
+      'Platform specific strategy (TikTok/IG)',
+      'Community management',
+      'Trend hijacking',
     ],
   },
   {
     icon: <Sparkles size={32} />,
-    title: 'Motion Graphics',
-    desc: 'Stunning animations and motion graphics for your brand.',
+    title: 'Brand Identity',
+    desc: 'Crafting a unique and authoritative visual identity for your personal brand.',
     features: [
-      'Custom animations',
-      'Logo animations',
-      'Kinetic typography',
-      'Visual effects',
-      'Explainer videos',
+      'Custom visual guidelines',
+      'Premium motion graphics',
+      'Logo & typography design',
+      'Social media packaging',
+      'Thumbnails & cover art',
     ],
   },
   {
     icon: <BarChart3 size={32} />,
-    title: 'Ads Campaign',
-    desc: 'High converting advertisement videos designed to drive sales.',
+    title: 'Paid Acquisition',
+    desc: 'High converting ad campaigns designed to monetize your brand.',
     features: [
-      'Ad copywriting',
-      'Product showcase editing',
-      'Multiple format delivery',
-      'A/B testing versions',
+      'Direct response copywriting',
+      'High-ticket funnel strategy',
+      'Video ad production',
+      'A/B testing & scaling',
       'Performance optimization',
     ],
   },
   {
     icon: <Youtube size={32} />,
-    title: 'YouTube Content',
-    desc: 'YouTube optimized editing for maximum audience retention.',
+    title: 'Long Form Strategy',
+    desc: 'YouTube ecosystem management for deep audience connection.',
     features: [
+      'SEO & topic research',
+      'Scripting & storyboarding',
       'Retention focused editing',
-      'Custom thumbnails',
-      'Pattern interrupts',
-      'End screen optimization',
-      'SEO friendly titles',
+      'Thumbnail & title optimization',
+      'Channel growth analytics',
     ],
   },
   {
     icon: <Film size={32} />,
-    title: 'Custom Projects',
-    desc: 'Tailored services for unique video production requirements.',
+    title: 'Full-Service Management',
+    desc: 'Complete done-for-you personal branding for elite founders.',
     features: [
-      'Custom editing styles',
-      'Color grading',
-      'Sound design',
-      'VFX & compositing',
-      'Full production support',
+      'Dedicated brand manager',
+      'Omnichannel strategy',
+      'In-person content shoots',
+      'PR & media placements',
+      'Monetization consulting',
     ],
   },
 ];
@@ -83,7 +83,7 @@ export default function Services() {
       <div className="text-center mb-16">
         <h1 className="text-5xl md:text-6xl font-black mb-6">Our Services</h1>
         <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-          Professional video editing and production services tailored to your specific needs.
+          Comprehensive personal branding and growth strategies tailored to scale your empire.
         </p>
       </div>
 

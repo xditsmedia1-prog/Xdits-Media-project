@@ -35,13 +35,13 @@ export default function About() {
           <h2 className="text-4xl font-bold mb-8">Who We Are</h2>
           <div className="space-y-6 text-gray-400 text-lg leading-relaxed">
             <p>
-              Xdits Media is a premier video editing agency dedicated to helping creators and brands tell their stories through high impact visual content. We specialize in post production that doesn't just look good, but performs.
+              Xdits Media is a premier personal branding agency dedicated to helping founders and creators build empires. We specialize in end-to-end strategies that turn your expertise into undeniable authority.
             </p>
             <p>
-              With years of experience in the digital content landscape, we understand the nuances of different platforms—from the fast paced world of TikTok and Reels to the long form storytelling of YouTube and Podcasts.
+              With years of experience in the digital content landscape, we understand the nuances of different platforms—from the fast paced virality of short form to the long form storytelling of YouTube and Podcasts. We don't just edit; we architect your brand.
             </p>
             <p>
-              Our mission is simple: to provide creators with the professional editing support they need to focus on what they do best—creating. We handle the technical complexities so you can scale your vision.
+              Our mission is simple: to provide visionaries with the strategic support they need to scale their influence. We handle the content strategy, production, and distribution so you can focus on leading your industry.
             </p>
           </div>
         </div>
@@ -58,17 +58,17 @@ export default function About() {
             {
               icon: <Sparkles className="text-accent-purple" size={32} />,
               title: 'Excellence',
-              desc: 'We deliver premium quality work on every project, no matter the scope or budget.',
+              desc: 'We deliver premium quality brand positioning on every project, no matter the scope.',
             },
             {
               icon: <Zap className="text-accent-blue" size={32} />,
               title: 'Speed',
-              desc: 'Fast turnarounds without compromising on quality or attention to detail.',
+              desc: 'Fast turnarounds and rapid growth strategies without compromising on quality.',
             },
             {
               icon: <Target className="text-neon-purple" size={32} />,
-              title: 'Results',
-              desc: 'Every edit is designed with retention, engagement, and conversions in mind.',
+              title: 'Authority',
+              desc: 'Every piece of content is designed to position you as the top leader in your niche.',
             },
           ].map((value, idx) => (
             <div key={idx} className="p-8 bg-secondary-bg rounded-3xl border border-white/5 text-center">

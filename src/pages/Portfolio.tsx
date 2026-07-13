@@ -8,21 +8,21 @@ const categories = [
   {
     id: 'podcast',
     icon: <Mic size={32} />,
-    title: 'Podcast Pro Series',
-    category: 'PODCAST EDITING',
-    desc: 'High energy podcast edits with dynamic transitions and sound design.',
+    title: 'Podcast & Show Management',
+    category: 'PODCAST & LONG FORM',
+    desc: 'High-authority podcast strategy, production, and distribution.',
     videos: CONFIG.videos.podcast.map((id, i) => ({
-      title: `Podcast Edit #${i + 1}`,
-      desc: 'Professional multi cam podcast editing with audio enhancement.',
+      title: `Podcast Episode #${i + 1}`,
+      desc: 'Strategic multi-cam podcast production and brand positioning.',
       url: `https://www.youtube.com/embed/${id}`,
     })),
   },
   {
     id: 'shorts',
     icon: <Smartphone size={32} />,
-    title: 'Shorts & Reels',
-    category: 'SHORTS & REELS',
-    desc: 'Viral ready short form content optimized for maximum engagement.',
+    title: 'Short Form Growth',
+    category: 'VIRAL CONTENT',
+    desc: 'High-converting short form strategies optimized for massive brand reach.',
     videos: CONFIG.videos.shorts.map((item, i) => {
       const isObject = typeof item === 'object';
       const id = isObject ? item.id : item;
@@ -34,8 +34,8 @@ const categories = [
         url = `https://player.vimeo.com/video/${id}`;
       }
       return {
-        title: `Shorts/Reels #${i + 1}`,
-        desc: 'High retention short form content for TikTok, IG, and YouTube.',
+        title: `Viral Short #${i + 1}`,
+        desc: 'Authority-building short form content for TikTok, IG, and YouTube.',
         url,
       };
     }),
@@ -43,9 +43,9 @@ const categories = [
   {
     id: 'motion',
     icon: <Sparkles size={32} />,
-    title: 'Brand Animations',
-    category: 'MOTION GRAPHICS',
-    desc: 'Stunning motion graphics and animated explainers for brands.',
+    title: 'Brand Identity & Visuals',
+    category: 'BRAND PACKAGING',
+    desc: 'Premium motion graphics and visual identity for top-tier creators.',
     videos: CONFIG.videos.motion.map((item, i) => {
       const isObject = typeof item === 'object';
       const id = isObject ? item.id : item;
@@ -57,8 +57,8 @@ const categories = [
         url = `https://player.vimeo.com/video/${id}`;
       }
       return {
-        title: `Motion Graphic #${i + 1}`,
-        desc: 'Custom 2D/3D animations and logo reveals.',
+        title: `Brand Visuals #${i + 1}`,
+        desc: 'Custom visual language, identity design, and motion graphics.',
         url,
       };
     }),
@@ -66,9 +66,9 @@ const categories = [
   {
     id: 'ads',
     icon: <BarChart3 size={32} />,
-    title: 'Ad Campaign Videos',
-    category: 'ADS CAMPAIGN',
-    desc: 'Professional ad campaign videos designed to convert and drive sales.',
+    title: 'Paid Acquisition & Funnels',
+    category: 'GROWTH CAMPAIGNS',
+    desc: 'High-converting ad campaigns engineered to scale your personal brand revenue.',
     videos: CONFIG.videos.ads.map((item, i) => {
       const isObject = typeof item === 'object';
       const id = isObject ? item.id : item;
@@ -78,8 +78,8 @@ const categories = [
         url = `https://player.vimeo.com/video/${id}`;
       }
       return {
-        title: `Ad Campaign #${i + 1}`,
-        desc: 'High converting video ads for Facebook, Google, and YouTube.',
+        title: `Acquisition Campaign #${i + 1}`,
+        desc: 'Direct response video ads designed to maximize ROAS.',
         url,
       };
     }),

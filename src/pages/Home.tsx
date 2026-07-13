@@ -20,20 +20,20 @@ const adjectives = [
 
 const faqs = [
   {
-    question: "What is your typical turnaround time?",
-    answer: "For short form content like Reels or Shorts, we typically deliver within 24 to 48 hours. For long form podcasts or high end commercials usually take 3 to 5 business days depending on complexity."
+    question: "How quickly will I see results?",
+    answer: "Our clients typically see a massive spike in engagement and authority within the first 30 to 60 days of implementing our tailored personal branding strategies."
   },
   {
-    question: "Do you offer custom packages for long term partners?",
-    answer: "Absolutely! Most of our clients are on monthly retainers. We offer discounted rates for creators and brands looking for consistent, high quality post production."
+    question: "Do you offer full-service brand management?",
+    answer: "Absolutely! Most of our clients are on monthly retainers. We handle everything from content strategy to post-production and distribution."
   },
   {
-    question: "What software do you use for editing?",
-    answer: "We primarily use Adobe Premiere Pro, After Effects for motion graphics, and DaVinci Resolve for professional color grading to ensure the highest industry standards."
+    question: "What does your personal branding process look like?",
+    answer: "We start with a deep dive into your unique value proposition, then craft a tailored content strategy, followed by high-end production and strategic distribution across all major platforms."
   },
   {
-    question: "Can you help with content strategy as well?",
-    answer: "Yes, we don't just edit. We analyze your audience data to suggest hooks, pacing, and visual styles that are proven to increase retention and virality."
+    question: "Do you manage the content creation?",
+    answer: "Yes, we handle the entire pipeline. We analyze your audience data, script hooks, direct production, and edit the final assets to maximize your brand's impact."
   }
 ];
 
@@ -59,7 +59,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             className="inline-block px-3 py-1 mb-4 md:mb-6 rounded-full bg-accent-purple/10 border border-accent-purple/20 text-accent-purple text-[10px] md:text-sm font-semibold tracking-wide uppercase"
           >
-            Elite Post Production Studio
+            Elite Personal Branding Agency
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -67,7 +67,7 @@ export default function Home() {
             transition={{ delay: 0.1 }}
             className="text-2xl sm:text-3xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold mb-6 md:mb-8 leading-[1.1] tracking-tight min-h-[4em] sm:min-h-[3em] lg:min-h-[auto]"
           >
-            Elevate Your <span className="text-gradient-purple">Narrative</span> with{" "}
+            Elevate Your <span className="text-gradient-purple">Brand</span> with{" "}
             <span className="block lg:inline relative">
               <Typewriter words={adjectives} className="text-gradient-blue" />
             </span>
@@ -78,7 +78,7 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className="text-base md:text-xl text-gray-400 mb-8 md:mb-12 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
           >
-            We don't just edit videos; we craft experiences. From high energy podcasts to viral short form content, our post production powers the world's biggest creators.
+            We don't just build audiences; we build empires. From high energy podcasts to viral short form content, our personal branding strategies power the world's top creators and founders.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -154,8 +154,8 @@ export default function Home() {
                 <Zap className="text-accent-purple" size={18} />
               </div>
               <div>
-                <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Turnaround</div>
-                <div className="text-xs md:text-sm font-bold">Under 24 Hours</div>
+                <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Growth Rate</div>
+                <div className="text-xs md:text-sm font-bold">Exponential</div>
               </div>
             </div>
           </motion.div>
@@ -255,7 +255,7 @@ export default function Home() {
             Why Choose <span className="text-gradient-purple">Xdits Media</span>
           </h2>
           <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
-            Premium post production services engineered for maximum audience retention and growth.
+            Premium personal branding services engineered for maximum authority, audience retention, and growth.
           </p>
         </div>
 
@@ -263,20 +263,20 @@ export default function Home() {
           {[
             {
               icon: <Zap className="text-accent-purple" size={32} />,
-              title: 'Lightning Fast',
-              desc: 'Get your edits back in record time. We respect your content schedule with 24 to 48 hour turnarounds.',
+              title: 'Rapid Growth',
+              desc: 'Scale your personal brand in record time. We build authoritative presences that command attention.',
               color: 'from-accent-purple/20 to-transparent'
             },
             {
               icon: <Target className="text-accent-blue" size={32} />,
-              title: 'Retention Focused',
-              desc: 'Every cut and sound effect is placed strategically to keep your viewers hooked from start to finish.',
+              title: 'Authority Focused',
+              desc: 'Every piece of content is crafted strategically to position you as the undeniable leader in your industry.',
               color: 'from-accent-blue/20 to-transparent'
             },
             {
               icon: <Diamond className="text-neon-purple" size={32} />,
-              title: 'Premium Quality',
-              desc: 'Cinematic color grading and high end motion graphics that set your content apart from the rest.',
+              title: 'Premium Identity',
+              desc: 'Cinematic visual design and high end content strategies that set your personal brand apart from the rest.',
               color: 'from-neon-purple/20 to-transparent'
             },
           ].map((feature, idx) => (
@@ -357,7 +357,7 @@ export default function Home() {
             Ready to <span className="text-gradient-purple">Dominate</span> Your Niche?
           </h2>
           <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto relative z-10">
-            Join the elite creators who are scaling their brand with our premium post production.
+            Join the elite founders and creators who are scaling their empire with our premium personal branding agency.
           </p>
           
           <div className="relative z-10 inline-block w-full sm:w-auto">

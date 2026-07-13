@@ -10,7 +10,7 @@ export const CONFIG = {
   
   contact: {
     email: "xditsmedia1@gmail.com",
-    whatsapp: "+91 9322652033",
+    whatsapp: "+91 9214877273",
     instagram: "https://www.instagram.com/xditsmedia/",
     linkedin: "https://www.linkedin.com/company/xditsmedia/",
     location: "Varanasi, India",

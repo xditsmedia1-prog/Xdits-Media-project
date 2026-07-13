@@ -121,12 +121,12 @@ export default function Contact() {
                 className="w-full bg-primary-bg border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent-purple transition-colors appearance-none"
               >
                 <option value="">Choose a service...</option>
-                <option value="Podcast Editing">Podcast Editing</option>
-                <option value="Shorts & Reels">Shorts & Reels</option>
-                <option value="Motion Graphics">Motion Graphics</option>
-                <option value="Ads Campaign">Ads Campaign</option>
-                <option value="YouTube Content">YouTube Content</option>
-                <option value="Custom Project">Custom Project</option>
+                <option value="Podcast Management">Podcast Management</option>
+                <option value="Short Form Growth">Short Form Growth</option>
+                <option value="Brand Identity">Brand Identity</option>
+                <option value="Paid Acquisition">Paid Acquisition</option>
+                <option value="Long Form Strategy">Long Form Strategy</option>
+                <option value="Full-Service Management">Full-Service Management</option>
               </select>
             </div>
 
