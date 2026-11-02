@@ -1,155 +1,215 @@
-import { motion } from 'motion/react';
+import { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Mail, MessageSquare, Instagram, MapPin, Send, Linkedin } from 'lucide-react';
-import { CONFIG } from '../config';
+import { CONFIG, CORE_SERVICES } from '../config';
 
 export default function Contact() {
+  const [searchParams] = useSearchParams();
+  const [messageText, setMessageText] = useState('');
+
+  useEffect(() => {
+    const followers = searchParams.get('followers');
+    const goal = searchParams.get('goal');
+    const views = searchParams.get('views');
+
+    if (followers || goal) {
+      const formattedFollowers = followers
+        ? Number(followers).toLocaleString()
+        : '';
+      setMessageText(
+        `Hi Xdits Media team — I used the Personal Brand Potential Calculator.\n• Current Audience: ~${formattedFollowers} followers\n• 90-Day Goal: ${goal || 'Inbound Clients & Leads'}\n• Projected 90-Day Views: ${views || '150K+'}+\n\nI'd love to book a free strategy call to discuss my 90-day roadmap.`
+      );
+    }
+  }, [searchParams]);
+
   return (
-    <div className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="text-center mb-16">
-        <h1 className="text-5xl md:text-6xl font-black mb-6">Get In Touch</h1>
-        <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-          Ready to elevate your content? Let's discuss your next project.
-        </p>
-      </div>
-
-      <div className="grid lg:grid-cols-2 gap-16">
-        {/* Contact Info */}
-        <div>
-          <h2 className="text-3xl font-bold mb-8">Let's Create Something Amazing</h2>
-          <p className="text-gray-400 text-lg mb-12 leading-relaxed">
-            Whether you have a specific project in mind or just want to explore how we can help your brand grow, we're here to talk.
+    <div className="min-h-screen bg-[#09090b] text-white pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-3xl mb-14">
+          <p className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-3">
+            Book Your Strategy Call
           </p>
-
-          <div className="space-y-8">
-            {[
-              {
-                icon: <Mail className="text-accent-purple" size={24} />,
-                label: 'EMAIL',
-                value: CONFIG.contact.email,
-                href: `mailto:${CONFIG.contact.email}`
-              },
-              {
-                icon: <MessageSquare className="text-accent-blue" size={24} />,
-                label: 'WHATSAPP',
-                value: CONFIG.contact.whatsapp,
-                href: `https://wa.me/${CONFIG.contact.whatsapp.replace(/[^0-9]/g, '')}`
-              },
-              {
-                icon: <Instagram className="text-neon-purple" size={24} />,
-                label: 'INSTAGRAM',
-                value: '@xditsmedia',
-                href: CONFIG.contact.instagram
-              },
-              {
-                icon: <Linkedin className="text-blue-500" size={24} />,
-                label: 'LINKEDIN',
-                value: 'Xdits Media',
-                href: CONFIG.contact.linkedin
-              },
-              {
-                icon: <MapPin className="text-gray-400" size={24} />,
-                label: 'LOCATION',
-                value: CONFIG.contact.location,
-              },
-            ].map((method, idx) => (
-              <a 
-                key={idx} 
-                href={method.href}
-                target={method.href?.startsWith('http') ? "_blank" : undefined}
-                rel={method.href?.startsWith('http') ? "noopener noreferrer" : undefined}
-                className={`flex items-start space-x-6 group ${method.href ? 'cursor-pointer' : 'cursor-default'}`}
-              >
-                <div className="p-4 bg-secondary-bg rounded-2xl border border-white/5 group-hover:border-accent-purple/50 transition-colors">
-                  {method.icon}
-                </div>
-                <div>
-                  <div className="text-xs font-bold tracking-widest text-gray-500 mb-1 uppercase">
-                    {method.label}
-                  </div>
-                  <div className="text-xl font-medium text-white group-hover:text-accent-purple transition-colors">{method.value}</div>
-                </div>
-              </a>
-            ))}
-          </div>
+          <h1
+            className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4"
+            style={{ textWrap: 'balance' }}
+          >
+            Let&apos;s map out your personal brand strategy.
+          </h1>
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+            Fill out the quick form below or message us directly on WhatsApp. We
+            will review your current channels and get back to you within 24
+            hours to schedule your free strategy call.
+          </p>
         </div>
 
-        {/* Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="p-8 md:p-10 bg-secondary-bg rounded-[40px] border border-white/5 shadow-2xl"
-        >
-          <form action={`https://formspree.io/f/${CONFIG.contact.formspreeId}`} method="POST" className="space-y-6">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  placeholder="Your Name"
-                  className="w-full bg-primary-bg border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent-purple transition-colors"
-                />
+        <div className="grid lg:grid-cols-12 gap-12">
+          {/* Contact Info */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="p-7 rounded-2xl bg-zinc-900/50 border border-zinc-800/90">
+              <h2 className="text-xl font-bold text-white mb-2">
+                Direct Contact
+              </h2>
+              <p className="text-sm text-zinc-400 mb-6 leading-relaxed">
+                Prefer a quick chat? Reach out directly via WhatsApp or email.
+              </p>
+
+              <div className="space-y-4">
+                {[
+                  {
+                    icon: <MessageSquare className="text-violet-400" size={20} />,
+                    label: 'WhatsApp',
+                    value: CONFIG.contact.whatsapp,
+                    href: `https://wa.me/${CONFIG.contact.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+                      "Hi Xdits Media! I'd like to book a free personal branding strategy call."
+                    )}`,
+                  },
+                  {
+                    icon: <Mail className="text-amber-300" size={20} />,
+                    label: 'Email',
+                    value: CONFIG.contact.email,
+                    href: `mailto:${CONFIG.contact.email}`,
+                  },
+                  {
+                    icon: <Instagram className="text-violet-400" size={20} />,
+                    label: 'Instagram',
+                    value: '@xditsmedia',
+                    href: CONFIG.contact.instagram,
+                  },
+                  {
+                    icon: <Linkedin className="text-amber-300" size={20} />,
+                    label: 'LinkedIn',
+                    value: 'Xdits Media',
+                    href: CONFIG.contact.linkedin,
+                  },
+                  {
+                    icon: <MapPin className="text-zinc-400" size={20} />,
+                    label: 'Location',
+                    value: CONFIG.contact.location,
+                  },
+                ].map((method, idx) => (
+                  <a
+                    key={idx}
+                    href={method.href}
+                    target={method.href?.startsWith('http') ? '_blank' : undefined}
+                    rel={
+                      method.href?.startsWith('http')
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
+                    className={`flex items-center gap-4 p-3.5 rounded-xl bg-zinc-900/80 border border-zinc-800/80 hover:border-zinc-700 transition-colors ${
+                      method.href ? 'cursor-pointer' : 'cursor-default'
+                    }`}
+                  >
+                    <div className="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center shrink-0">
+                      {method.icon}
+                    </div>
+                    <div>
+                      <div className="text-xs font-medium text-zinc-400">
+                        {method.label}
+                      </div>
+                      <div className="text-sm font-semibold text-white">
+                        {method.value}
+                      </div>
+                    </div>
+                  </a>
+                ))}
               </div>
-              <div>
-                <label className="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="Your Email"
-                  className="w-full bg-primary-bg border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent-purple transition-colors"
-                />
-              </div>
             </div>
+          </div>
 
-            <div>
-              <label className="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">Phone (Optional)</label>
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Phone Number"
-                className="w-full bg-primary-bg border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent-purple transition-colors"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">Select Service</label>
-              <select
-                name="service"
-                required
-                className="w-full bg-primary-bg border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent-purple transition-colors appearance-none"
-              >
-                <option value="">Choose a service...</option>
-                <option value="Podcast Management">Podcast Management</option>
-                <option value="Short Form Growth">Short Form Growth</option>
-                <option value="Brand Identity">Brand Identity</option>
-                <option value="Paid Acquisition">Paid Acquisition</option>
-                <option value="Long Form Strategy">Long Form Strategy</option>
-                <option value="Full-Service Management">Full-Service Management</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">Project Details</label>
-              <textarea
-                name="message"
-                required
-                placeholder="Tell us about your project..."
-                rows={4}
-                className="w-full bg-primary-bg border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent-purple transition-colors resize-none"
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-5 bg-accent-purple rounded-2xl font-bold text-lg flex items-center justify-center space-x-3 hover:scale-[1.02] transition-transform purple-glow"
+          {/* Strategy Call Form */}
+          <div className="lg:col-span-7 p-7 sm:p-10 rounded-2xl bg-zinc-900/60 border border-zinc-800/90">
+            <form
+              action={`https://formspree.io/f/${CONFIG.contact.formspreeId}`}
+              method="POST"
+              className="space-y-5"
             >
-              <span>Send Message</span>
-              <Send size={20} />
-            </button>
-          </form>
-        </motion.div>
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="e.g. Rohan Mehta"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                    Work Email
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="you@company.com"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                    WhatsApp / Phone
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="+1 or +91..."
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                    What do you need help with?
+                  </label>
+                  <select
+                    name="service"
+                    required
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-violet-500 transition-colors"
+                  >
+                    <option value="Full Done-For-You Personal Branding">
+                      Full Done-For-You Personal Branding (All 5 Services)
+                    </option>
+                    {CORE_SERVICES.map((s) => (
+                      <option key={s.id} value={s.title}>
+                        {s.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                  Current Social Profile & Goals
+                </label>
+                <textarea
+                  name="message"
+                  required
+                  value={messageText}
+                  onChange={(e) => setMessageText(e.target.value)}
+                  placeholder="Share your Instagram, LinkedIn, or YouTube link and what you want to achieve in the next 90 days..."
+                  rows={5}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-4 px-6 bg-violet-600 hover:bg-violet-500 text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2.5 shadow-[0_0_25px_rgba(139,92,246,0.3)] transition-all cursor-pointer"
+              >
+                <span>Request Free Strategy Call</span>
+                <Send size={18} />
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   );

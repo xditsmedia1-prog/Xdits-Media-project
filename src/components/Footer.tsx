@@ -1,106 +1,124 @@
-import { Instagram, Youtube, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { CONFIG } from '../config';
+import { CONFIG, CORE_SERVICES } from '../config';
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary-bg/80 backdrop-blur-md border-t border-white/5 py-20 relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-accent-purple/5 blur-[120px] -z-10" />
-
+    <footer className="bg-[#09090b] border-t border-zinc-800/80 py-16 text-zinc-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
-          <div className="col-span-2">
-            <Link to="/" className="flex items-center space-x-2 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-800/80">
+          {/* Brand Column */}
+          <div className="md:col-span-5">
+            <Link to="/" className="inline-flex items-center gap-2 mb-4">
               {CONFIG.logoImage ? (
-                <img src={CONFIG.logoImage} alt={CONFIG.companyName} className="h-10 w-auto" referrerPolicy="no-referrer" />
+                <img
+                  src={CONFIG.logoImage}
+                  alt={CONFIG.companyName}
+                  className="h-9 w-auto"
+                  referrerPolicy="no-referrer"
+                />
               ) : (
-                <span className="text-3xl font-black text-gradient-purple tracking-tighter">{CONFIG.logoText}</span>
+                <span className="text-2xl font-extrabold text-white tracking-tight">
+                  {CONFIG.logoText}
+                </span>
               )}
             </Link>
-            <p className="text-gray-400 max-w-md mb-8 text-lg leading-relaxed">
-              Elite post production studio for high growth creators and brands. We don't just edit; we engineer viral success.
+            <p className="text-sm text-zinc-400 max-w-sm mb-6 leading-relaxed">
+              Done-For-You Personal Branding Agency for founders and creators.
+              We handle content research, strategy, scripting, graphic design,
+              video editing, and daily social media management.
             </p>
-            <div className="flex space-x-6">
-              {[
-                { icon: <Instagram size={24} />, href: CONFIG.contact.instagram },
-                { icon: <Youtube size={24} />, href: '#' },
-                { icon: <Linkedin size={24} />, href: CONFIG.contact.linkedin },
-                { icon: <Mail size={24} />, href: `mailto:${CONFIG.contact.email}` },
-              ].map((social, i) => (
-                <motion.a
-                  key={i}
-                  href={social.href}
-                  whileHover={{ y: -5, color: '#A855F7' }}
-                  className="text-gray-400 transition-colors"
-                >
-                  {social.icon}
-                </motion.a>
-              ))}
+            <div className="flex items-center gap-4">
+              <a
+                href={CONFIG.contact.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors"
+              >
+                <Instagram size={18} />
+              </a>
+              <a
+                href={CONFIG.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors"
+              >
+                <Linkedin size={18} />
+              </a>
+              <a
+                href={`mailto:${CONFIG.contact.email}`}
+                aria-label="Email"
+                className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors"
+              >
+                <Mail size={18} />
+              </a>
             </div>
           </div>
 
-          <div>
-            <h4 className="text-lg font-bold mb-6 text-white uppercase tracking-widest">Quick Links</h4>
-            <ul className="space-y-4">
-              {['Home', 'Portfolio', 'Services', 'About', 'Contact'].map((item) => (
-                <li key={item}>
-                  <Link 
-                    to={item === 'Home' ? '/' : `/${item.toLowerCase()}`} 
-                    className="text-gray-400 hover:text-accent-purple transition-colors flex items-center group"
+          {/* Services Column */}
+          <div className="md:col-span-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
+              Done-For-You Services
+            </h4>
+            <ul className="space-y-2.5 text-sm">
+              {CORE_SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to="/services"
+                    className="hover:text-white transition-colors"
                   >
-                    <div className="w-1.5 h-1.5 bg-accent-purple rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    {item}
+                    {service.title}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-lg font-bold mb-6 text-white uppercase tracking-widest">Contact</h4>
-            <ul className="space-y-4">
-              <li className="flex items-center text-gray-400">
-                <MapPin size={18} className="mr-3 text-accent-purple" />
+          {/* Contact Column */}
+          <div className="md:col-span-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
+              Contact
+            </h4>
+            <ul className="space-y-3 text-sm">
+              <li className="flex items-center gap-2.5">
+                <MapPin size={16} className="text-violet-400 shrink-0" />
                 <span>{CONFIG.contact.location}</span>
               </li>
-              <li className="flex items-center text-gray-400">
-                <Phone size={18} className="mr-3 text-accent-purple" />
+              <li className="flex items-center gap-2.5">
+                <Phone size={16} className="text-violet-400 shrink-0" />
                 <span>{CONFIG.contact.whatsapp}</span>
               </li>
-              <li className="flex items-center text-gray-400">
-                <Mail size={18} className="mr-3 text-accent-purple" />
+              <li className="flex items-center gap-2.5">
+                <Mail size={16} className="text-violet-400 shrink-0" />
                 <span>{CONFIG.contact.email}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-white/5 pt-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex flex-col space-y-2">
-            <p className="text-sm text-gray-500">
-              &copy; {new Date().getFullYear()} Xdits Media. All rights reserved.
-            </p>
-            <button 
-              onClick={() => {
-                if ('serviceWorker' in navigator) {
-                  navigator.serviceWorker.getRegistrations().then((registrations) => {
-                    for (const registration of registrations) {
-                      registration.unregister();
-                    }
-                  });
-                }
-                window.location.reload();
-              }}
-              className="text-[10px] uppercase tracking-widest text-gray-600 hover:text-accent-purple transition-colors text-left"
-            >
-              Refresh App / Clear Cache
-            </button>
-          </div>
-          <div className="flex space-x-8 text-sm text-gray-500">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <p>
+            &copy; {new Date().getFullYear()} {CONFIG.companyName}. All rights
+            reserved.
+          </p>
+          <div className="flex items-center gap-6">
+            <Link to="/portfolio" className="hover:text-zinc-300 transition-colors">
+              Portfolio
+            </Link>
+            <Link to="/services" className="hover:text-zinc-300 transition-colors">
+              Services
+            </Link>
+            <Link to="/calculator" className="hover:text-zinc-300 transition-colors">
+              Growth Calculator
+            </Link>
+            <Link to="/about" className="hover:text-zinc-300 transition-colors">
+              About
+            </Link>
+            <Link to="/contact" className="hover:text-zinc-300 transition-colors">
+              Book a Call
+            </Link>
           </div>
         </div>
       </div>

@@ -1,116 +1,465 @@
-import { motion, AnimatePresence } from 'motion/react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState, useEffect } from 'react';
-
-interface Video {
-  title: string;
-  desc: string;
-  url: string;
-}
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import {
+  SHOWCASE_VIDEOS,
+  ShowcaseVideo,
+  VideoCategory,
+} from '../config';
 
 interface VideoSliderProps {
-  isOpen: boolean;
-  onClose: () => void;
-  videos: Video[];
-  categoryTitle: string;
+  showHeroPhones?: boolean;
+  showFilterGrid?: boolean;
+  initialCategory?: 'All' | VideoCategory;
 }
 
-export default function VideoSlider({ isOpen, onClose, videos, categoryTitle }: VideoSliderProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
+const FALLBACK_MP4 =
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+
+/**
+ * Clean Speaker On / Speaker Muted SVG Icons
+ */
+function SpeakerOnIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+  );
+}
+
+function SpeakerMutedIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    </svg>
+  );
+}
+
+export default function VideoSlider({
+  showHeroPhones = true,
+  showFilterGrid = true,
+  initialCategory = 'All',
+}: VideoSliderProps) {
+  const heroVideos = SHOWCASE_VIDEOS.filter((v) => v.isHeroPhone).slice(0, 3);
+  const gridVideos = SHOWCASE_VIDEOS.filter((v) => !v.isHeroPhone);
+
+  // Featured center video ID (index 1 of heroVideos)
+  const featuredCenterId = heroVideos[1]?.id || heroVideos[0]?.id || null;
+
+  // Track which single video is currently playing audio
+  const [activeAudioId, setActiveAudioId] = useState<string | null>(featuredCenterId);
+  // Track whether browser actually allowed unmuted audio yet
+  const [isAudioUnlocked, setIsAudioUnlocked] = useState<boolean>(false);
+  // Track active category tab for the filterable grid
+  const [selectedCategory, setSelectedCategory] = useState<'All' | VideoCategory>(
+    initialCategory
+  );
+
+  // Registry of all video elements by ID
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const desiredAudioIdRef = useRef<string | null>(featuredCenterId);
 
   useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    desiredAudioIdRef.current = activeAudioId;
+  }, [activeAudioId]);
+
+  /**
+   * Synchronize all video elements so ONLY `targetId` is unmuted
+   * and all other videos are strictly muted.
+   */
+  const syncAudioAcrossVideos = useCallback((targetId: string | null) => {
+    Object.entries(videoRefs.current).forEach(([id, videoEl]) => {
+      if (!videoEl) return;
+
+      if (targetId && id === targetId) {
+        videoEl.muted = false;
+        videoEl.volume = 0.85;
+        const playPromise = videoEl.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              setIsAudioUnlocked(true);
+            })
+            .catch(() => {
+              // Browser blocked unmuted autoplay prior to user interaction;
+              // keep playing muted until first click/tap/hover
+              videoEl.muted = true;
+              videoEl.play().catch(() => {});
+              setIsAudioUnlocked(false);
+            });
+        }
+      } else {
+        videoEl.muted = true;
+        if (videoEl.paused) {
+          videoEl.play().catch(() => {});
+        }
+      }
+    });
+  }, []);
+
+  // Attempt unmuted playback on the featured center video on mount
+  useEffect(() => {
+    if (!showHeroPhones || !featuredCenterId) return;
+    const timer = setTimeout(() => {
+      syncAudioAcrossVideos(featuredCenterId);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [featuredCenterId, showHeroPhones, syncAudioAcrossVideos]);
+
+  // Unlock unmuted audio on first user click/tap anywhere on the document
+  useEffect(() => {
+    if (isAudioUnlocked) return;
+
+    const handleFirstUserInteraction = () => {
+      const targetId = desiredAudioIdRef.current;
+      if (targetId) {
+        const videoEl = videoRefs.current[targetId];
+        if (videoEl) {
+          videoEl.muted = false;
+          videoEl.volume = 0.85;
+          videoEl
+            .play()
+            .then(() => {
+              setIsAudioUnlocked(true);
+            })
+            .catch(() => {});
+        }
+      }
     };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, [onClose]);
 
-  if (!isOpen) return null;
+    window.addEventListener('click', handleFirstUserInteraction, { once: true });
+    window.addEventListener('touchstart', handleFirstUserInteraction, { once: true });
 
-  const nextVideo = () => setCurrentIndex((prev) => (prev + 1) % videos.length);
-  const prevVideo = () => setCurrentIndex((prev) => (prev - 1 + videos.length) % videos.length);
+    return () => {
+      window.removeEventListener('click', handleFirstUserInteraction);
+      window.removeEventListener('touchstart', handleFirstUserInteraction);
+    };
+  }, [isAudioUnlocked]);
+
+  /**
+   * Toggle sound when clicking a phone card or its top-left speaker button
+   */
+  const handleToggleSound = (videoId: string, e?: React.MouseEvent) => {
+    if (e) {
+      e.stopPropagation();
+    }
+    const isCurrentlyUnmuted = activeAudioId === videoId && isAudioUnlocked;
+    const nextAudioId = isCurrentlyUnmuted ? null : videoId;
+
+    setActiveAudioId(nextAudioId);
+    desiredAudioIdRef.current = nextAudioId;
+    syncAudioAcrossVideos(nextAudioId);
+  };
+
+  /**
+   * Unmute hovered card and automatically mute all other cards
+   */
+  const handleCardHover = (videoId: string) => {
+    setActiveAudioId(videoId);
+    desiredAudioIdRef.current = videoId;
+    syncAudioAcrossVideos(videoId);
+  };
+
+  const filteredGridVideos =
+    selectedCategory === 'All'
+      ? gridVideos
+      : gridVideos.filter((v) => v.category === selectedCategory);
+
+  const filterTabs: Array<'All' | VideoCategory> = [
+    'All',
+    'Short-Form Reels',
+    'Motion Graphics',
+    'Long-Form',
+  ];
+
+  const getTiltTransform = (tiltAngle?: 'left' | 'center' | 'right', index?: number) => {
+    if (tiltAngle === 'left' || index === 0) {
+      return 'lg:-rotate-2 lg:translate-y-3 hover:rotate-0 hover:translate-y-0';
+    }
+    if (tiltAngle === 'right' || index === 2) {
+      return 'lg:rotate-2 lg:translate-y-3 hover:rotate-0 hover:translate-y-0';
+    }
+    return 'lg:rotate-0 lg:-translate-y-2 lg:scale-[1.03] hover:scale-[1.05]';
+  };
+
+  const getAmbientGlowClass = (index: number) => {
+    if (index === 0) {
+      return 'from-amber-500/25 via-purple-600/20 to-transparent';
+    }
+    if (index === 1) {
+      return 'from-purple-500/35 via-amber-500/25 to-violet-600/25';
+    }
+    return 'from-violet-600/25 via-amber-500/20 to-transparent';
+  };
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 md:p-8"
-        onClick={onClose}
-      >
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.9, opacity: 0 }}
-          className="relative w-full max-w-6xl bg-secondary-bg rounded-2xl overflow-hidden shadow-2xl"
-          onClick={(e) => e.stopPropagation()}
+    <div className="w-full">
+      {/* =====================================================================
+          PART 1: 3-PHONE TILTED VERTICAL SHOWCASE (9:16)
+      ===================================================================== */}
+      {showHeroPhones && (
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
+          {/* Unified soft warm amber + purple atmospheric glow behind the 3 phones */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-6 top-8 bottom-8 -z-10 rounded-[48px] bg-gradient-to-r from-amber-500/15 via-purple-600/25 to-amber-500/15 blur-3xl opacity-90"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9 items-center">
+            {heroVideos.map((video, index) => {
+              const isPlayingSound = activeAudioId === video.id && isAudioUnlocked;
+
+              return (
+                <div
+                  key={video.id}
+                  onMouseEnter={() => handleCardHover(video.id)}
+                  onClick={() => handleToggleSound(video.id)}
+                  className={`group relative mx-auto w-full max-w-[320px] sm:max-w-[340px] cursor-pointer transition-all duration-300 ease-out ${getTiltTransform(
+                    video.tiltAngle,
+                    index
+                  )}`}
+                >
+                  {/* Individual Phone Ambient Glow */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -inset-3 -z-10 rounded-[40px] bg-gradient-to-br ${getAmbientGlowClass(
+                      index
+                    )} blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-300`}
+                  />
+
+                  {/* Smartphone Frame */}
+                  <div
+                    className={`relative aspect-[9/16] w-full overflow-hidden rounded-[32px] border-[6px] bg-black shadow-2xl transition-colors duration-300 ${
+                      isPlayingSound
+                        ? 'border-violet-500/80 shadow-[0_0_40px_rgba(139,92,246,0.35)]'
+                        : 'border-zinc-800 group-hover:border-zinc-700'
+                    }`}
+                  >
+                    {/* Top Phone Speaker Notch */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-30 h-1.5 w-16 rounded-full bg-zinc-800/90"
+                    />
+
+                    {/* Top-Left Circular Sound Status Button */}
+                    <button
+                      type="button"
+                      onClick={(e) => handleToggleSound(video.id, e)}
+                      aria-label={isPlayingSound ? 'Mute video audio' : 'Unmute video audio'}
+                      className={`absolute top-4 left-4 z-30 flex h-12 w-12 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 ${
+                        isPlayingSound
+                          ? 'bg-violet-600 text-white border-violet-400/50 shadow-lg scale-105'
+                          : 'bg-black/70 text-zinc-200 border-white/15 hover:bg-black/90 hover:text-white hover:scale-105'
+                      }`}
+                    >
+                      {isPlayingSound ? <SpeakerOnIcon /> : <SpeakerMutedIcon />}
+                    </button>
+
+                    {/* Subtle Audio Status Label in Top-Right when Active */}
+                    <div className="absolute top-5 right-4 z-30 pointer-events-none">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wide backdrop-blur-md transition-opacity duration-200 ${
+                          isPlayingSound
+                            ? 'bg-violet-600/90 text-white opacity-100'
+                            : 'bg-black/60 text-zinc-300 opacity-0 group-hover:opacity-100'
+                        }`}
+                      >
+                        {isPlayingSound ? 'Sound On' : 'Click for Sound'}
+                      </span>
+                    </div>
+
+                    {/* HTML5 Direct MP4 Video */}
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[video.id] = el;
+                      }}
+                      src={video.videoUrl}
+                      autoPlay
+                      loop
+                      playsInline
+                      muted={!(activeAudioId === video.id && isAudioUnlocked)}
+                      preload="auto"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (target.src !== FALLBACK_MP4) {
+                          target.src = video.fallbackVideoUrl || FALLBACK_MP4;
+                          target.play().catch(() => {});
+                        }
+                      }}
+                      className="h-full w-full object-cover"
+                    />
+
+                    {/* Bottom Scrim + Client Name & View Count Badge */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-5 pt-16">
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <div>
+                          <p className="text-sm font-semibold text-white leading-tight">
+                            {video.clientName}
+                          </p>
+                          <p className="text-xs text-zinc-400">{video.clientRole}</p>
+                        </div>
+                        <span className="shrink-0 rounded-lg bg-amber-500/20 border border-amber-400/30 px-2.5 py-1 text-xs font-semibold text-amber-300 tabular-nums">
+                          {video.views}
+                        </span>
+                      </div>
+                      <p className="text-xs text-zinc-300 line-clamp-2 leading-relaxed">
+                        {video.title}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          PART 2: FILTERABLE PORTFOLIO GRID (Short-Form, Motion, Long-Form)
+      ===================================================================== */}
+      {showFilterGrid && (
+        <div
+          id="portfolio-grid"
+          className={`${showHeroPhones ? 'mt-24 pt-16 border-t border-zinc-800/80' : ''}`}
         >
-          {/* Header */}
-          <div className="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-10 bg-linear-to-b from-black/80 to-transparent">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
             <div>
-              <h3 className="text-xl font-bold text-white">{categoryTitle}</h3>
-              <p className="text-sm text-gray-300">{videos[currentIndex].title}</p>
-            </div>
-            <button
-              onClick={onClose}
-              className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-            >
-              <X size={24} />
-            </button>
-          </div>
-
-          {/* Video Player */}
-          <div className="aspect-video w-full bg-black flex items-center justify-center">
-            <iframe
-              src={`${videos[currentIndex].url}?autoplay=1`}
-              title={videos[currentIndex].title}
-              className="w-full h-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-
-          {/* Controls */}
-          <div className="p-6 bg-secondary-bg flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center space-x-4">
-              <button
-                onClick={prevVideo}
-                className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
-              >
-                <ChevronLeft size={24} />
-              </button>
-              <span className="text-lg font-mono">
-                {currentIndex + 1} <span className="text-gray-500">/</span> {videos.length}
-              </span>
-              <button
-                onClick={nextVideo}
-                className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
-              >
-                <ChevronRight size={24} />
-              </button>
+              <p className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-2">
+                Selected Client Results
+              </p>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Explore Work by Format
+              </h3>
             </div>
 
-            {/* Thumbnails */}
-            <div className="flex space-x-2 overflow-x-auto pb-2 max-w-full">
-              {videos.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentIndex(idx)}
-                  className={`w-10 h-10 rounded-md flex items-center justify-center text-sm font-bold transition-all ${
-                    currentIndex === idx
-                      ? 'bg-accent-purple text-white scale-110'
-                      : 'bg-white/5 text-gray-400 hover:bg-white/10'
+            {/* Interactive Category Filter Buttons */}
+            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-zinc-900 border border-zinc-800 self-start">
+              {filterTabs.map((tab) => {
+                const isActive = selectedCategory === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setSelectedCategory(tab)}
+                    className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap shrink-0 ${
+                      isActive
+                        ? 'bg-violet-600 text-white shadow-sm'
+                        : 'text-zinc-400 hover:text-white hover:bg-zinc-800/70'
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Video Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredGridVideos.map((video: ShowcaseVideo) => {
+              const isPlayingSound = activeAudioId === video.id && isAudioUnlocked;
+              const isLongForm = video.category === 'Long-Form';
+
+              return (
+                <div
+                  key={video.id}
+                  onMouseEnter={() => handleCardHover(video.id)}
+                  onClick={() => handleToggleSound(video.id)}
+                  className={`group relative overflow-hidden rounded-[28px] border-[4px] bg-zinc-950 transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+                    isPlayingSound
+                      ? 'border-violet-500/80 shadow-[0_0_30px_rgba(139,92,246,0.25)]'
+                      : 'border-zinc-800/90 hover:border-zinc-700'
                   }`}
                 >
-                  {idx + 1}
-                </button>
-              ))}
-            </div>
+                  <div
+                    className={`relative w-full overflow-hidden bg-black ${
+                      isLongForm ? 'aspect-video' : 'aspect-[9/16] max-h-[460px]'
+                    }`}
+                  >
+                    {/* Top-Left Circular Sound Button */}
+                    <button
+                      type="button"
+                      onClick={(e) => handleToggleSound(video.id, e)}
+                      aria-label={isPlayingSound ? 'Mute video audio' : 'Unmute video audio'}
+                      className={`absolute top-3.5 left-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 ${
+                        isPlayingSound
+                          ? 'bg-violet-600 text-white border-violet-400/50 shadow-lg'
+                          : 'bg-black/70 text-zinc-200 border-white/15 hover:bg-black/90 hover:text-white'
+                      }`}
+                    >
+                      {isPlayingSound ? <SpeakerOnIcon /> : <SpeakerMutedIcon />}
+                    </button>
+
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[video.id] = el;
+                      }}
+                      src={video.videoUrl}
+                      autoPlay
+                      loop
+                      playsInline
+                      muted={!(activeAudioId === video.id && isAudioUnlocked)}
+                      preload="metadata"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (target.src !== FALLBACK_MP4) {
+                          target.src = video.fallbackVideoUrl || FALLBACK_MP4;
+                          target.play().catch(() => {});
+                        }
+                      }}
+                      className="h-full w-full object-cover"
+                    />
+
+                    {/* Bottom Gradient Overlay */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/65 to-transparent p-5 pt-14">
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <div>
+                          <p className="text-sm font-semibold text-white">
+                            {video.clientName}
+                          </p>
+                          <p className="text-xs text-zinc-400">
+                            {video.clientRole} · {video.category}
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded-lg bg-amber-500/20 border border-amber-400/30 px-2.5 py-1 text-xs font-semibold text-amber-300 tabular-nums">
+                          {video.views}
+                        </span>
+                      </div>
+                      <p className="text-xs text-zinc-300 line-clamp-2">
+                        {video.title}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+        </div>
+      )}
+    </div>
   );
 }

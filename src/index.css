@@ -1,79 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-bg: #0a0a0a;
-  --color-secondary-bg: #141414;
-  --color-tertiary-bg: #1f1f1f;
-  --color-accent-purple: #a855f7;
+  --color-primary-bg: #09090b;
+  --color-secondary-bg: #121215;
+  --color-tertiary-bg: #18181b;
+  --color-accent-purple: #8b5cf6;
   --color-accent-blue: #3b82f6;
-  --color-neon-purple: #d946ef;
-  
+  --color-neon-purple: #a855f7;
+
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", sans-serif;
-
-  --animate-slow-spin: slow-spin 60s linear infinite;
-  --animate-slow-spin-reverse: slow-spin-reverse 60s linear infinite;
 }
 
 @layer base {
   body {
-    @apply bg-primary-bg text-white font-sans antialiased relative;
-    cursor: none;
+    @apply bg-[#09090b] text-white font-sans antialiased relative;
   }
   h1, h2, h3, h4 {
     @apply font-display;
   }
 }
 
-/* Hide custom cursor on mobile */
-@media (max-width: 768px) {
-  body {
-    cursor: auto;
+@media (min-width: 768px) and (pointer: fine) {
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  .cursor-pointer {
+    cursor: none !important;
   }
 }
 
 @layer utilities {
   .purple-glow {
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
-  }
-  .purple-glow-hover:hover {
-    box-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+    box-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
   }
   .text-gradient-purple {
-    @apply bg-clip-text text-transparent bg-linear-to-r from-accent-purple to-accent-blue;
+    @apply bg-clip-text text-transparent bg-linear-to-r from-violet-400 via-fuchsia-400 to-amber-300;
   }
-  .animate-marquee {
-    animation: marquee 40s linear infinite;
-  }
-  .animate-marquee:hover {
-    animation-play-state: paused;
-  }
-  .animate-marquee-reverse {
-    animation: marquee-reverse 45s linear infinite;
-  }
-  .animate-marquee-reverse:hover {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes marquee-reverse {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-@keyframes slow-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes slow-spin-reverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
 }
 
 /* Custom scrollbar */
@@ -81,8 +47,8 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  @apply bg-primary-bg;
+  background-color: #09090b;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-accent-purple/30 rounded-full hover:bg-accent-purple/50 transition-colors;
+  @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
 }

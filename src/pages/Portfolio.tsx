@@ -1,158 +1,49 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
-import { Mic, Smartphone, Sparkles, BarChart3, Youtube } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import VideoSlider from '../components/VideoSlider';
 import { CONFIG } from '../config';
 
-const categories = [
-  {
-    id: 'podcast',
-    icon: <Mic size={32} />,
-    title: 'Podcast & Show Management',
-    category: 'PODCAST & LONG FORM',
-    desc: 'High-authority podcast strategy, production, and distribution.',
-    videos: CONFIG.videos.podcast.map((id, i) => ({
-      title: `Podcast Episode #${i + 1}`,
-      desc: 'Strategic multi-cam podcast production and brand positioning.',
-      url: `https://www.youtube.com/embed/${id}`,
-    })),
-  },
-  {
-    id: 'shorts',
-    icon: <Smartphone size={32} />,
-    title: 'Short Form Growth',
-    category: 'VIRAL CONTENT',
-    desc: 'High-converting short form strategies optimized for massive brand reach.',
-    videos: CONFIG.videos.shorts.map((item, i) => {
-      const isObject = typeof item === 'object';
-      const id = isObject ? item.id : item;
-      const type = isObject ? item.type : 'youtube';
-      let url = `https://www.youtube.com/embed/${id}`;
-      if (type === 'instagram') {
-        url = `https://www.instagram.com/reel/${id}/embed/`;
-      } else if (type === 'vimeo') {
-        url = `https://player.vimeo.com/video/${id}`;
-      }
-      return {
-        title: `Viral Short #${i + 1}`,
-        desc: 'Authority-building short form content for TikTok, IG, and YouTube.',
-        url,
-      };
-    }),
-  },
-  {
-    id: 'motion',
-    icon: <Sparkles size={32} />,
-    title: 'Brand Identity & Visuals',
-    category: 'BRAND PACKAGING',
-    desc: 'Premium motion graphics and visual identity for top-tier creators.',
-    videos: CONFIG.videos.motion.map((item, i) => {
-      const isObject = typeof item === 'object';
-      const id = isObject ? item.id : item;
-      const type = isObject ? item.type : 'youtube';
-      let url = `https://www.youtube.com/embed/${id}`;
-      if (type === 'instagram') {
-        url = `https://www.instagram.com/reel/${id}/embed/`;
-      } else if (type === 'vimeo') {
-        url = `https://player.vimeo.com/video/${id}`;
-      }
-      return {
-        title: `Brand Visuals #${i + 1}`,
-        desc: 'Custom visual language, identity design, and motion graphics.',
-        url,
-      };
-    }),
-  },
-  {
-    id: 'ads',
-    icon: <BarChart3 size={32} />,
-    title: 'Paid Acquisition & Funnels',
-    category: 'GROWTH CAMPAIGNS',
-    desc: 'High-converting ad campaigns engineered to scale your personal brand revenue.',
-    videos: CONFIG.videos.ads.map((item, i) => {
-      const isObject = typeof item === 'object';
-      const id = isObject ? item.id : item;
-      const type = isObject ? item.type : 'youtube';
-      let url = `https://www.youtube.com/embed/${id}`;
-      if (type === 'vimeo') {
-        url = `https://player.vimeo.com/video/${id}`;
-      }
-      return {
-        title: `Acquisition Campaign #${i + 1}`,
-        desc: 'Direct response video ads designed to maximize ROAS.',
-        url,
-      };
-    }),
-  },
-];
-
 export default function Portfolio() {
-  const [selectedCategory, setSelectedCategory] = useState<typeof categories[0] | null>(null);
-
   return (
-    <div className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="text-center mb-16">
-        <h1 className="text-5xl md:text-6xl font-black mb-6">Our Portfolio</h1>
-        <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-          Explore our work across different categories. Click any category to view our featured edits.
-        </p>
-      </div>
-
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {categories.map((cat, idx) => (
-          <motion.div
-            key={cat.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            whileHover={{ y: -10 }}
-            onClick={() => setSelectedCategory(cat)}
-            className="p-8 bg-secondary-bg rounded-3xl border border-white/5 hover:border-accent-purple/50 transition-all duration-300 cursor-pointer group"
+    <div className="min-h-screen bg-[#09090b] text-white pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="max-w-3xl mx-auto text-center mb-14">
+          <p className="text-xs font-semibold uppercase tracking-widest text-violet-400 mb-3">
+            Client Results & Portfolio
+          </p>
+          <h1
+            className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4"
+            style={{ textWrap: 'balance' }}
           >
-            <div className="mb-6 p-4 bg-white/5 rounded-2xl w-fit group-hover:scale-110 transition-transform text-accent-purple">
-              {cat.icon}
-            </div>
-            <span className="text-xs font-bold tracking-widest text-accent-purple uppercase mb-2 block">
-              {cat.category}
-            </span>
-            <h3 className="text-2xl font-bold mb-4 group-hover:text-accent-purple transition-colors">
-              {cat.title}
-            </h3>
-            <p className="text-gray-400 leading-relaxed mb-6">{cat.desc}</p>
-            <div className="flex items-center text-sm font-bold text-gray-300 group-hover:text-white">
-              View Projects <ChevronRight size={16} className="ml-1" />
-            </div>
-          </motion.div>
-        ))}
+            Content engineered to hold attention and build trust.
+          </h1>
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+            Hover or tap any video below to listen with sound. Every piece is
+            researched, scripted, edited, and packaged by our in-house team.
+          </p>
+        </div>
+
+        {/* Render both the 3-phone hero showcase and the filterable grid */}
+        <VideoSlider showHeroPhones={true} showFilterGrid={true} />
+
+        {/* Bottom CTA */}
+        <div className="mt-20 p-8 sm:p-12 rounded-3xl bg-zinc-900/80 border border-zinc-800 text-center max-w-4xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+            Want content like this for your personal brand?
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-7">
+            Book a free strategy call and let&apos;s map out your next 90 days
+            of content.
+          </p>
+          <Link
+            to={CONFIG.strategyCallUrl}
+            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-base transition-colors whitespace-nowrap"
+          >
+            <span>Book a Free Strategy Call</span>
+            <ArrowRight size={18} />
+          </Link>
+        </div>
       </div>
-
-      {selectedCategory && (
-        <VideoSlider
-          isOpen={!!selectedCategory}
-          onClose={() => setSelectedCategory(null)}
-          videos={selectedCategory.videos}
-          categoryTitle={selectedCategory.title}
-        />
-      )}
     </div>
-  );
-}
-
-function ChevronRight({ size, className }: { size: number; className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="m9 18 6-6-6-6" />
-    </svg>
   );
 }
