@@ -1,4 +1,4 @@
-import React, { useEffect, lazy, Suspense } from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import Navbar from './components/Navbar';
@@ -8,12 +8,13 @@ import CustomCursor from './components/CustomCursor';
 import LeadCaptureModal from './components/LeadCaptureModal';
 import ErrorBoundary from './components/ErrorBoundary';
 
-const Home = lazy(() => import('./pages/Home'));
-const Portfolio = lazy(() => import('./pages/Portfolio'));
-const Services = lazy(() => import('./pages/Services'));
-const Calculator = lazy(() => import('./pages/Calculator'));
-const About = lazy(() => import('./pages/About'));
-const Contact = lazy(() => import('./pages/Contact'));
+// Direct synchronous imports so pages render immediately with zero loading spinners or chunk-load hangs
+import Home from './pages/Home';
+import Portfolio from './pages/Portfolio';
+import Services from './pages/Services';
+import Calculator from './pages/Calculator';
+import About from './pages/About';
+import Contact from './pages/Contact';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -22,12 +23,6 @@ function ScrollToTop() {
   }, [pathname]);
   return null;
 }
-
-const PageLoader = () => (
-  <div className="min-h-[60vh] flex items-center justify-center bg-[#09090b]">
-    <div className="w-8 h-8 border-3 border-violet-500 border-t-transparent rounded-full animate-spin" />
-  </div>
-);
 
 export default function App() {
   return (
@@ -40,16 +35,14 @@ export default function App() {
         <LeadCaptureModal />
         <main className="flex-grow relative z-10">
           <ErrorBoundary>
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/portfolio" element={<Portfolio />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/calculator" element={<Calculator />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/contact" element={<Contact />} />
-              </Routes>
-            </Suspense>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/portfolio" element={<Portfolio />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/calculator" element={<Calculator />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
           </ErrorBoundary>
         </main>
         <Footer />

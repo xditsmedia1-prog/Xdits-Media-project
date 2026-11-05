@@ -1,11 +1,11 @@
 {
-  "name": "Xdits Media | Elite Video Editing Studio",
+  "name": "Xdits Media | Done-For-You Personal Branding Agency",
   "short_name": "Xdits Media",
-  "description": "Elite post production studio for high-energy podcasts, viral shorts, and cinematic content.",
+  "description": "Done-For-You Personal Branding Agency for founders and creators. We handle research, scripting, design, video editing, and daily posting.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#a855f7",
+  "background_color": "#09090b",
+  "theme_color": "#8b5cf6",
   "icons": [
     {
       "src": "https://lh3.googleusercontent.com/d/1KU5aWJRwmnUSiq8G9qrksvjG22nlqEoE",
