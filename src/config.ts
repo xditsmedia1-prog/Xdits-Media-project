@@ -2,11 +2,13 @@
  * Xdits Media — Central Configuration
  * Done-For-You Personal Branding Agency
  *
- * HOW TO SWAP IN YOUR OWN VIDEOS:
- * 1. Local files: Place your .mp4 files inside the `public/videos/` folder
- *    (e.g., `public/videos/reel1.mp4`) and set `videoUrl: "/videos/reel1.mp4"`.
- * 2. Direct CDN links: Paste any direct `.mp4` link (from BunnyCDN, AWS S3,
- *    Cloudflare R2, or direct Vimeo/Cloudinary MP4 links) into `videoUrl`.
+ * HOW TO SWAP IN YOUR OWN PHOTOS & VIDEOS:
+ * 1. Founder Hero Photo: Place your photo in `public/founder.png` (transparent PNG
+ *    or studio portrait) and set `founder.imageUrl: "/founder.png"` below.
+ * 2. Protocol Step Images: Place step images in `public/steps/` and set
+ *    `imageUrl: "/steps/step-1.png"` in `PROTOCOL_STEPS` below.
+ * 3. Showcase Videos: Place `.mp4` files inside `public/videos/` or paste direct
+ *    CDN `.mp4` links into `SHOWCASE_VIDEOS` below.
  */
 
 export type VideoCategory = 'Short-Form Reels' | 'Motion Graphics' | 'Long-Form';
@@ -31,6 +33,12 @@ export interface ProtocolStep {
   description: string;
   deliverables: string[];
   timeRequired: string;
+  /**
+   * Optional custom image path or URL for this protocol step card
+   * e.g. "/steps/research.png" or "https://..."
+   * Leave empty ("") to display the built-in interactive visual graphic.
+   */
+  imageUrl?: string;
 }
 
 export interface AgencyService {
@@ -42,10 +50,46 @@ export interface AgencyService {
   features: string[];
 }
 
+export interface FounderProfile {
+  name: string;
+  role: string;
+  /**
+   * Put your cutout/portrait photo in `public/founder.png` and set "/founder.png"
+   * or paste any direct image URL here.
+   */
+  imageUrl: string;
+  topLeftBadge: {
+    title: string;
+    subtitle: string;
+  };
+  topRightBadge: {
+    title: string;
+    subtitle: string;
+  };
+  instagram: string;
+  linkedin: string;
+}
+
+export const FOUNDER_PROFILE: FounderProfile = {
+  name: 'Ayan Bhattacharya',
+  role: 'FOUNDER',
+  // Replace "" with "/founder.png" (after dropping founder.png into public/) or any direct image link:
+  imageUrl: '',
+  topLeftBadge: {
+    title: 'Personal Branding Expert',
+    subtitle: 'Done-For-You Growth',
+  },
+  topRightBadge: {
+    title: '260M+ Organic Views',
+    subtitle: 'Scaled 120+ Brands',
+  },
+  instagram: 'https://www.instagram.com/xditsmedia/',
+  linkedin: 'https://www.linkedin.com/company/xditsmedia/',
+};
+
 export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
   // ============================================================================
   // HERO 3-PHONE VERTICAL SHOWCASE (9:16 Aspect Ratio)
-  // Displayed immediately below the Hero headline & CTA buttons.
   // ============================================================================
   {
     id: 'hero-reel-1',
@@ -53,7 +97,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     clientRole: 'B2B SaaS Founder',
     views: '1.8M Views',
     title: 'How We Scaled From $10k to $120k MRR Without Paid Ads',
-    // Swap with your own vertical .mp4 URL or local "/videos/reel-1.mp4"
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     category: 'Short-Form Reels',
     isHeroPhone: true,
@@ -65,8 +108,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     clientRole: 'Tech Founder & Creator',
     views: '3.4M Views',
     title: 'The 3-Second Hook Framework That Tripled Our Inbound Leads',
-    // Featured center phone (attempts unmuted playback first, or unmutes on first click/hover)
-    // Swap with your own vertical .mp4 URL or local "/videos/reel-2.mp4"
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
     category: 'Short-Form Reels',
     isHeroPhone: true,
@@ -78,7 +119,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     clientRole: 'Agency CEO',
     views: '940K Views',
     title: 'Why Most Founder Content Fails (And What To Do Instead)',
-    // Swap with your own vertical .mp4 URL or local "/videos/reel-3.mp4"
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
     category: 'Motion Graphics',
     isHeroPhone: true,
@@ -87,7 +127,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
 
   // ============================================================================
   // ADDITIONAL FILTERABLE PORTFOLIO WORK
-  // Displayed in the filterable grid below the Hero phones and on /portfolio.
   // ============================================================================
   {
     id: 'portfolio-reel-4',
@@ -95,7 +134,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     clientRole: 'Podcast Host & Investor',
     views: '2.1M Views',
     title: 'Breaking Down Complex Market Trends With Dynamic Captions',
-    // Swap with your own .mp4 link or "/videos/reel-4.mp4"
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
     category: 'Short-Form Reels',
     isHeroPhone: false,
@@ -106,7 +144,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     clientRole: 'Fintech Educator',
     views: '1.2M Views',
     title: 'Custom Motion Graphics & Visual Storytelling Breakdown',
-    // Swap with your own .mp4 link or "/videos/motion-1.mp4"
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
     category: 'Motion Graphics',
     isHeroPhone: false,
@@ -117,7 +154,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     clientRole: 'Founder Interview Series',
     views: '680K Views',
     title: 'Full Multi-Cam Podcast Production & High-Retention Intro',
-    // Swap with your own .mp4 link or "/videos/longform-1.mp4"
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
     category: 'Long-Form',
     isHeroPhone: false,
@@ -128,7 +164,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     clientRole: 'D2C Brand Founder',
     views: '1.5M Views',
     title: 'Behind-The-Scenes Founder Story That Generated 400+ Inbound DMs',
-    // Swap with your own .mp4 link or "/videos/reel-5.mp4"
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     category: 'Short-Form Reels',
     isHeroPhone: false,
@@ -139,7 +174,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     clientRole: 'AI Consultant',
     views: '890K Views',
     title: 'Explainer Reel With Bespoke UI Animations & Sound Design',
-    // Swap with your own .mp4 link or "/videos/motion-2.mp4"
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
     category: 'Motion Graphics',
     isHeroPhone: false,
@@ -150,7 +184,6 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     clientRole: 'Health & Performance Show',
     views: '1.1M Views',
     title: 'YouTube Authority Episode + repurposing into 15 Viral Clips',
-    // Swap with your own .mp4 link or "/videos/longform-2.mp4"
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
     category: 'Long-Form',
     isHeroPhone: false,
@@ -163,65 +196,70 @@ export const PROTOCOL_STEPS: ProtocolStep[] = [
     title: 'Deep-Dive Content Research',
     subtitle: 'Analyzing niche gaps, competitors, and winning angles',
     description:
-      'Before you ever press record, we audit your industry, study what is already performing in your niche, and identify the exact topics your ideal clients care about.',
+      'We audit your niche and competitors to uncover proven outlier topics your ideal buyers already care about.',
     deliverables: [
       'Competitor & niche gap analysis',
       'Audience pain-point mapping',
-      'Monthly bank of proven topic angles',
+      'Monthly bank of proven angles',
     ],
     timeRequired: '0 hrs of your time',
+    imageUrl: '', // Swap with "/steps/step-1.png" or custom URL anytime
   },
   {
     step: '02',
     title: 'Content Strategy & Viral Scripting',
     subtitle: 'Writing scroll-stopping hooks and natural scripts',
     description:
-      'You never have to stare at a blank page. We write clear, conversational scripts and frameworks with strong 3-second hooks that sound like you on your best day.',
+      'We write clear, conversational scripts and 3-second hooks in your voice so you can batch-record a full month in 2 hours.',
     deliverables: [
-      'Word-for-word scripts or bullet frameworks',
-      'Data-backed 3-second visual & verbal hooks',
-      'Simple recording guide (record in 2 hours/month)',
+      'Word-for-word scripts or frameworks',
+      'Data-backed 3-second hooks',
+      '2-hour monthly recording guide',
     ],
     timeRequired: '2 hrs/month to record',
+    imageUrl: '', // Swap with "/steps/step-2.png" or custom URL anytime
   },
   {
     step: '03',
     title: 'High-Retention Video Editing',
     subtitle: 'Clean pacing, motion graphics, and dynamic captions',
     description:
-      'Our editors turn your raw recordings into crisp, engaging videos engineered to hold attention from the first frame to the final call-to-action.',
+      'Our editors transform your raw footage into crisp, high-retention reels and videos engineered to hold attention.',
     deliverables: [
       'Tight pacing & dead-air removal',
-      'Custom motion graphics & B-roll integration',
-      'Clean, on-brand captions & sound design',
+      'Custom motion graphics & B-roll',
+      'On-brand captions & sound design',
     ],
     timeRequired: 'Done for you',
+    imageUrl: '', // Swap with "/steps/step-3.png" or custom URL anytime
   },
   {
     step: '04',
     title: 'Graphic Design & Thumbnails',
     subtitle: 'High-converting carousels, brand visuals, and thumbnails',
     description:
-      'We design cohesive visual assets across your profiles—from high-CTR YouTube and Reel thumbnails to educational LinkedIn and Instagram carousels.',
+      'We design scroll-stopping YouTube/Reel thumbnails and authority LinkedIn & Instagram carousels that drive clicks.',
     deliverables: [
-      'Scroll-stopping YouTube & Reel thumbnails',
-      'Educational Instagram & LinkedIn carousels',
-      'Cohesive personal brand visual identity',
+      'High-CTR video thumbnails',
+      'Instagram & LinkedIn carousels',
+      'Cohesive brand visual identity',
     ],
     timeRequired: 'Done for you',
+    imageUrl: '', // Swap with "/steps/step-4.png" or custom URL anytime
   },
   {
     step: '05',
     title: 'Social Media Management',
     subtitle: 'Complete scheduling, posting, and profile optimization',
     description:
-      'We handle the daily publishing across Instagram, LinkedIn, YouTube, and TikTok, optimize your bio for conversions, and track what drives real business results.',
+      'We handle daily publishing across Instagram, LinkedIn, YouTube, and TikTok while optimizing your profile to convert leads.',
     deliverables: [
-      'Daily scheduling & multi-platform publishing',
-      'SEO-optimized titles, captions & hashtags',
-      'Monthly performance review & strategy iteration',
+      'Daily multi-platform publishing',
+      'SEO titles, captions & bio funnel',
+      'Monthly growth & lead tracking',
     ],
     timeRequired: 'Done for you',
+    imageUrl: '', // Swap with "/steps/step-5.png" or custom URL anytime
   },
 ];
 
@@ -362,6 +400,7 @@ export const CONFIG = {
     formspreeId: 'mbdzbgbe',
   },
 
+  founder: FOUNDER_PROFILE,
   showcaseVideos: SHOWCASE_VIDEOS,
   protocolSteps: PROTOCOL_STEPS,
   services: CORE_SERVICES,

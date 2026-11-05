@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import CustomCursor from './components/CustomCursor';
+import LeadCaptureModal from './components/LeadCaptureModal';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -36,6 +37,7 @@ export default function App() {
         <CustomCursor />
         <Navbar />
         <WhatsAppButton />
+        <LeadCaptureModal />
         <main className="flex-grow relative z-10">
           <ErrorBoundary>
             <Suspense fallback={<PageLoader />}>

@@ -1,65 +1,53 @@
-# Xdits Media — Done-For-You Personal Branding Agency Upgrade
+# Xdits Media — Founder Authority Hero, Scroll-Stacking Protocol & Lead Capture Modal
 
-Reposition Xdits Media from a video editing studio into a full-service, Done-For-You Personal Branding Agency featuring an immediate 3-phone vertical video showcase with smart single-channel audio, a 5-step branding protocol, and straightforward, results-driven copy free of corporate jargon.
+Enhance the Xdits Media experience with three high-converting Fobet Media-inspired upgrades: a 2-column Hero featuring an arched Founder portrait with floating authority badges, a compact sticky scroll-stacking 5-Step Protocol with dedicated visual slots, and a timed "Ready to Scale?" popup card.
 
 ## User Review & Critical Decisions
 
 > [!IMPORTANT]
-> The following product and design decisions have been aligned based on your input and the core requirements:
+> The following design and functional decisions have been confirmed based on your answers and reference screenshots:
 
-- **Confirmed Decision 1 — Video Showcase & Portfolio Placement**: The 3-phone tilted vertical showcase (`9:16`) appears immediately below the Hero headline and CTAs on the Home page so visitors see playing reels within 2 seconds of landing, accompanied by a clean filterable work grid (Short-Form Reels, Motion Graphics, Long-Form) both below the showcase and on the dedicated Portfolio view.
-- **Confirmed Decision 2 — Warm Amber & Purple Ambient Aesthetic**: The interface uses a calm `#09090b` dark canvas with generous whitespace, high-contrast zinc surfaces, crisp violet interactive accents, and a soft warm amber-to-purple ambient glow behind each tilted smartphone frame (`-2deg`, `0deg`, `2deg`).
-- **Confirmed Decision 3 — Flexible Strategy Call Routing**: Primary `"Book a Free Strategy Call"` buttons route cleanly to the strategy call booking flow on the Contact view (updated with the 5 core personal branding services), with a configurable `strategyCallUrl` in central configuration so you can swap in a direct Calendly or WhatsApp link at any time.
+- **Confirmed Decision 1 — Sticky Scroll-Stacking 5-Step Protocol with Image Slots**: Replace the text-heavy protocol blocks with compact, scroll-animated sticky stacking cards (`position: sticky` with smooth scale/depth transitions). Each card pairs concise, scannable copy on the left with a dedicated 16:10 image/visual preview container on the right, configured in central settings so you can swap in custom images or brand graphics for every step.
+- **Confirmed Decision 2 — 15-Second Session-Aware "Ready to Scale?" Modal**: A sleek dark lead-capture modal (`"Ready to Scale? Request a call and we'll get back to you."`) triggers automatically after 15 seconds of browsing once per session (`sessionStorage`), featuring white high-contrast inputs (Name, Email, Phone/WhatsApp, Website/Social Link) and a vibrant purple-to-fuchsia submit button.
+- **Confirmed Decision 3 — Founder Authority Portrait in Hero**: Upgrade the Hero into a balanced 2-column layout with the headline and CTAs on the left and an arched portrait frame for **Ayan Bhattacharya (Founder)** on the right, complete with floating glass authority badges (`"Personal Branding Expert"`, `"260M+ Organic Views"`), quick social links (`Instagram`, `LinkedIn`), and an easily editable `founderImage` path in central configuration.
 
 ---
 
 ## 1. Overview & Core Concept
 
-- **What It Does**: Presents Xdits Media as a complete, Done-For-You Personal Branding partner covering five pillars:
-  1. Content Research
-  2. Content Strategy & Scripting
-  3. Graphic Designing
-  4. High-Retention Video Editing
-  5. Social Media Management
-- **Target Audience / Persona**: Busy founders, executives, and creators who want to build daily industry authority and inbound client pipelines without spending hours researching, scripting, editing, or managing social platforms themselves.
-- **Key Value**: Visitors immediately understand what Xdits Media delivers within two seconds through plain-English positioning and instant vertical video proof with interactive audio controls.
+- **What It Does**:
+  1. **Founder Authority Hero**: Gives the agency an immediate human face and credibility in the first viewport before visitors scroll into the 3-phone vertical video showcase right below.
+  2. **Compact Scroll-Stacking 5-Step Protocol**: Makes the `"Just 2 Days In A Month"` / 5-Step Personal Branding workflow effortless to digest through progressive sticky card stacking and visual step illustrations.
+  3. **Timed Exploration Lead Modal**: Captures warm visitors who are actively exploring the site without interrupting them on immediate arrival.
+- **Target Audience / Persona**: Founders and creators evaluating Xdits Media who respond to human authority, visual clarity, and low-friction ways to request a strategy call.
+- **Key Value**: Eliminates text fatigue in the protocol section, establishes personal founder trust in the Hero, and increases inbound call conversions across all pages.
 
 ---
 
 ## 2. User Experience & Visual Design
 
 - **Key User Flows**:
-  1. **Immediate Proof on Arrival (0–2 Seconds)**: Visitor lands on the Hero section (`"Done-For-You Personal Branding Agency"` badge, `"We make your personal brand impossible to ignore."` headline, clear subheadline, and `"Book a Free Strategy Call"` / `"See Our Work"` CTAs). Immediately below, three tilted smartphone frames autoplay high-retention vertical reels.
-  2. **Smart Single-Active Audio Interaction**: By default, the featured center phone attempts unmuted playback (`videoRef.current.muted = false`) with automatic fallback to muted autoplay if blocked by browser policy until first interaction. Clicking, tapping, or hovering any phone frame or its top-left circular speaker toggle unmutes that specific video and automatically mutes all other playing videos so audio never overlaps.
-  3. **Filterable Portfolio Exploration**: Visitors can switch between `"All Work"`, `"Short-Form Reels"`, `"Motion Graphics"`, and `"Long-Form"` tabs to inspect additional client videos with live view count badges and one-active-audio playback.
-  4. **5-Step Protocol & Objection Handling**: Visitors scroll through the 3-card Stats Bar, the 5-Step Personal Branding Protocol (`01` through `05`), attributable client testimonials, and a collapsible FAQ addressing founder time constraints, topic ideation, and daily posting.
+  1. **Arrival & Founder Authority**: Visitors land on the 2-column Hero. On the left: the `"Done-For-You Personal Branding Agency"` pill, `"We make your personal brand impossible to ignore."` headline, concise subheadline, and `"Start Growing Now"` / `"See Results"` CTAs. On the right: the arched purple-lit portrait card of **Ayan Bhattacharya** with floating stat chips and social links.
+  2. **Immediate Video Proof**: Right below the Hero split, the 3 tilted smartphone frames play vertical client reels with one-active-audio control.
+  3. **Sticky Scroll-Stacking Protocol**: As visitors scroll through `"Just A Few Hours A Month — Our 5-Step Personal Branding Protocol"`, each compact card smoothly glides up and stacks over the previous step, showing a numbered badge (`01`–`05`), concise 1-sentence explanation, 2–3 key tags, and a dedicated visual/image frame on the right.
+  4. **15-Second "Ready to Scale?" Popup**: After 15 seconds on the site, a centered dark modal with a glowing violet border fades in over a blurred backdrop. Visitors can submit their Name, Email, Phone/WhatsApp, and Social Link in seconds or dismiss it cleanly for the rest of their session.
 - **Visual Identity & Theme**:
-  - *Aesthetic Direction*: Clean, calm, high-trust dark editorial studio layout inspired by Fobet Media and Thriving Studios—free of floating clutter, wavy background lines, or buzzwords like "Elite Personal Branding".
-  - *Color Palette & Mood*:
-    - Dominant Canvas (`60%`): Deep obsidian zinc (`#09090b`).
-    - Structural Surfaces (`30%`): Elevated zinc cards (`#121215` / `bg-zinc-900/60`), subtle hairline borders (`border-zinc-800/80`), and readable neutral prose (`text-zinc-400`).
-    - Accent & Ambient Glow (`10%`): Crisp violet (`#8b5cf6` / `#a855f7`) paired with warm amber (`#f59e0b`) ambient backlights behind the 3 tilted smartphone frames.
-  - *Typography & Hierarchy*:
-    - Display & Headlines: `Outfit` (`font-display`), bold/extrabold with tight tracking and `text-wrap: balance` to prevent orphan words.
-    - Body Copy: `Inter` (`font-sans`), clean 16px–18px measure with generous line-height.
-    - Metrics & View Counts: `tabular-nums` for crisp alignment in stats and video badges.
-  - *Component Styling & Layout*:
-    - Smartphone Frames: `rounded-[32px] border-[6px] border-zinc-800 bg-black shadow-2xl` with subtle tilts (`-rotate-2`, `rotate-0`, `rotate-2` on desktop), top-left large circular speaker status button, and bottom gradient scrim housing the Client Name + View Count badge.
+  - *Aesthetic Direction*: Fobet Media-inspired dark studio aesthetic (`#09090b`) with soft violet/purple radial spotlights, arched portrait geometry, and high-contrast white form inputs inside the popup modal.
+  - *Typography & Hierarchy*: `Outfit` display headings, tight tracking, and concise single-sentence step descriptions so cards never feel cramped or wordy.
 - **Interactive Feedback & Motion**:
-  - Smooth 150–200ms hover elevation on phone frames and cards, instant audio state switching with visual sound-wave/speaker indicators, and smooth accordion transitions in the founder FAQ.
+  - Scroll-driven sticky card stacking with subtle top-offset increments (`top-24`, `top-28`, `top-32`, etc.) and entrance animations.
+  - Floating subtle bobbing motion on the Founder Hero authority chips.
 
 ---
 
 ## 3. Key Product Decisions & Trade-Offs
 
-- **Decision 1 — Native HTML5 `<video>` with Reliable Direct MP4 Streams + Local `/videos/*.mp4` Support**
-  - *Chosen Approach*: Use fast, reliable direct `.mp4` CDN URLs by default in central configuration alongside clear inline documentation for dropping local `/videos/*.mp4` files into `public/videos/`.
-  - *Why*: Third-party iframe embeds (YouTube/Vimeo) show heavy player chrome, block hover-to-unmute programmatic audio control, and fail or lag on initial load. Native `<video>` elements guarantee instant `autoPlay`, `loop`, `playsInline`, and zero-latency single-channel audio switching.
-  - *Alternatives Considered*: Vimeo/YouTube iframes (rejected due to slow loading, player clutter, and inability to coordinate seamless hover/click unmute across multiple frames).
-- **Decision 2 — Centralized Single-Audio Controller State**
-  - *Chosen Approach*: Manage `activeAudioId: string | null` in the showcase component and synchronize `videoRef.current.muted = (video.id !== activeAudioId)` across all mounted video refs, paired with a global first-interaction listener to unlock browser audio context seamlessly.
-  - *Why*: Guarantees that two videos never play audio simultaneously while respecting browser autoplay policies without throwing unhandled promise rejections.
-  - *Alternatives Considered*: Independent mute state per card (rejected because unmuting multiple cards creates overlapping audio chaos).
+- **Decision 1 — Easy Image Customization via Central Config + Styled Visual Fallbacks**
+  - *Chosen Approach*: Add `founderProfile` (`name`, `role`, `imageUrl`, `badges`, `instagram`, `linkedin`) and `imageUrl` fields on each `PROTOCOL_STEPS` item in central configuration, paired with resilient visual fallback graphics if a custom local image path hasn't been uploaded yet.
+  - *Why*: Lets you drop your own cutout photo (e.g., `/founder.png`) and custom step images into `public/` and update one line in `config.ts`, while looking complete and high-end out of the box.
+- **Decision 2 — Once-Per-Session Timed Modal (`15s` Dwell Time)**
+  - *Chosen Approach*: Track modal display in `sessionStorage` (`xdits_scale_modal_seen`) and suppress it if the user is already on the `/contact` booking page.
+  - *Why*: Complies with non-intrusive UX standards (never fires at 0s on page load and never nags a user who already closed it or is already booking a call).
 
 ---
 
@@ -69,40 +57,28 @@ Reposition Xdits Media from a video editing studio into a full-service, Done-For
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│                     Central Agency Config & Data Store                   │
-│  • Brand Positioning ("Done-For-You Personal Branding Agency")           │
-│  • SHOWCASE_VIDEOS (3 Hero 9:16 Reels + Filterable Portfolio Items)      │
-│  • PROTOCOL_STEPS (01 Research -> 05 Social Media Management)            │
-│  • SERVICES_LIST, STATS_METRICS, FOUNDER_FAQS, Contact & Booking URL     │
+│                     Central Agency Config (config.ts)                    │
+│  • FOUNDER_PROFILE (Name, Role, Portrait URL, Floating Stat Badges)      │
+│  • PROTOCOL_STEPS (01–05 with concise copy + step imageUrl & tags)       │
+│  • SHOWCASE_VIDEOS, CORE_SERVICES, AGENCY_STATS, FOUNDER_FAQS            │
 └───────────────────┬───────────────────────────────┬──────────────────────┘
                     │                               │
                     ▼                               ▼
 ┌───────────────────────────────────────┐ ┌────────────────────────────────┐
-│            Home Experience            │ │    Services / About / Pages    │
-│  ├─ 1. Hero Section (Pill + CTAs)     │ │  ├─ Services: 5 Core Pillars   │
-│  ├─ 2. Immediate 3-Phone VideoSlider  │ │  │   with deliverables & CTA   │
-│  ├─ 3. 3-Card Simple Stats Bar        │ │  ├─ Portfolio: Full Filterable │
-│  ├─ 4. 5-Step Branding Protocol       │ │  │   Video Showcase & Grid     │
-│  └─ 5. Testimonials & Founder FAQ     │ │  ├─ About: Done-For-You Story  │
-└───────────────────┬───────────────────┘ │  └─ Contact: Strategy Call     │
-                    │                     └────────────────────────────────┘
-                    ▼
-┌──────────────────────────────────────────────────────────────────────────┐
-│              VideoSlider (3-Phone Hero + Filterable Grid)                │
-│  • Refs Registry: Map<videoId, HTMLVideoElement>                         │
-│  • Audio Controller: activeAudioId (featured center card default)        │
-│  • Browser Autoplay Unlock: Attempts unmuted center playback; falls      │
-│    back to muted + unlocks on first user click/tap/hover                 │
-│  • Phone Frame UI: Top-left Speaker SVG button + Bottom Client/Views     │
-│  • Category Filter Tabs: All | Short-Form Reels | Motion | Long-Form     │
-└──────────────────────────────────────────────────────────────────────────┘
+│            Home Experience            │ │   Global App Shell (App.tsx)   │
+│  ├─ 1. 2-Col Hero + Founder Arch Card │ │  ├─ CustomCursor & Navbar      │
+│  ├─ 2. 3-Phone Tilted Video Showcase  │ │  ├─ LeadCaptureModal (15s      │
+│  ├─ 3. 3-Card Simple Stats Bar        │ │  │   timer + sessionStorage)   │
+│  ├─ 4. Sticky Scroll-Stack Protocol   │ │  └─ Routes & Footer            │
+│  └─ 5. Testimonials & Founder FAQ     │ └────────────────────────────────┘
+└───────────────────────────────────────┘
 ```
 
 - **Data Model & State**:
-  - `ShowcaseVideo`: `{ id: string; clientName: string; clientRole?: string; views: string; title: string; videoUrl: string; posterUrl?: string; category: 'Short-Form Reels' | 'Motion Graphics' | 'Long-Form'; isHeroPhone?: boolean; tiltClass?: string }`
-  - `ProtocolStep`: `{ stepNumber: string; title: string; description: string; deliverables: string[] }`
-  - `CoreService`: `{ id: string; number: string; title: string; subtitle: string; description: string; deliverables: string[] }`
+  - `FounderProfile`: `{ name: string; role: string; imageUrl: string; topLeftBadge: { title: string; subtitle?: string }; topRightBadge: { title: string; subtitle?: string }; instagram: string; linkedin: string }`
+  - `ProtocolStep`: `{ step: string; title: string; subtitle: string; shortDescription: string; tags: string[]; timeRequired: string; imageUrl: string }`
+  - `LeadCaptureModalState`: `{ isOpen: boolean; isSubmitting: boolean; isSubmitted: boolean; name: string; email: string; phone: string; socialLink: string }`
 - **Interactive Component & State Mapping**:
-  - **Audio Exclusivity Handler (`handleToggleAudio(id)` / `handleCardHover(id)`)**: Updates `activeAudioId`, loops through `videoRefs.current`, sets `.muted = true` on all non-matching videos, and sets `.muted = false` (and calls `.play()`) on the target video.
-  - **Video Fallback & Resilience**: If a custom local `.mp4` path isn't uploaded yet or fails, `onError` cleanly falls back to a verified backup stream or styled visual preview so a broken video frame never appears.
-  - **Category Filter State (`activeCategory`)**: Filters the secondary portfolio grid instantaneously between all items, Short-Form Reels, Motion Graphics, and Long-Form content while maintaining single-audio coordination across both the 3 hero phones and the grid below.
+  - **Hero Founder Card**: Renders the arched gradient frame (`rounded-t-full`), founder cutout/portrait image with automatic fallback, floating left/right glassmorphic badges, and vertical Instagram/LinkedIn icon pill on the right edge.
+  - **Sticky Protocol Cards**: Each of the 5 cards uses `sticky` positioning with progressive `top` offsets (`calc(6rem + idx * 1.25rem)`) and a 2-column internal grid (Left: Step number, title, short description, and 3 pill tags; Right: 16:10 rounded image container with step visual preview).
+  - **LeadCaptureModal**: Starts a 15,000ms timer on mount if `sessionStorage.getItem('xdits_scale_modal_seen')` is not set; submits directly to Formspree (`CONFIG.contact.formspreeId`) and displays an instant confirmation state or closes cleanly on `Escape` / backdrop click.
